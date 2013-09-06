@@ -204,7 +204,7 @@ These parameters slice the log file by time, by providing either a lower bound (
 
         *Example*: The following line matches the hour before the last hour in the log file:
 
-            mlogfilter logfile.log --from "end -1h" --to +1h
+            mlogfilter logfile.log --from "end -2h" --to +1h
 
 
 
