@@ -4,7 +4,7 @@ If several log files are provided, **mlogfilter** will merge them by each timest
 
 ### Parameters
 
-**mlogfilter** has a number of parameters, some of them define filters for individual lines, while others change the behavior or output in general. All the parameters are described below.
+**mlogfilter** has a number of parameters, some of them define filters for individual lines, others change the behavior or output in general. There are also some parameters specifically for merging files together. All the parameters are described below.
 
 #### General Parameters
 
