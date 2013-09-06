@@ -1,4 +1,3 @@
-
 ## Description
 
 A script to reduce the amount of information from MongoDB log files. **mlogfilter** takes one or several MongoDB log files as input, together with some filter parameters, parses the contained log lines and outputs the lines that match according to the filter parameters.  
@@ -31,9 +30,9 @@ If this flag is used, the output will be in JSON format instead of the regular l
 
     Example:
     
-        mlogfilter <logfile> [<filters>] --json | mongoimport -d test -c mycoll
+        mlogfilter <logfile> --slow --json | mongoimport -d test -c mycoll
 
-    This command would apply the `<filters>` to the `<logfile>` and output the information as JSON, which can then be read my `mongoimport`. The data is stored in the database `test`, collection `mycoll`. Each log line will be stored as a separate document. 
+    This command would apply the "slow" filter to the `<logfile>` and output the information as JSON, which can then be read my `mongoimport`. The data is stored in the database `test`, collection `mycoll`. Each log line will be stored as a separate document. 
 
     The values that are extracted and stored as separate fields in the resulting JSON document are (some may not apply for all lines):
 
@@ -47,6 +46,15 @@ If this flag is used, the output will be in JSON format instead of the regular l
     * `duration` (the duration in milliseconds)
     * `r`, `w` (read or write lock times in microseconds)
     * `numYields` (the number of yields for this operation)
+
+
+* `--timestamp-format FORMAT` <br>
+Changes the timestamp format to the specified format. Possible formats are:
+
+    * `ctime-pre2.4` (the format looks like `Fri Jul 26 11:38:37` without milliseconds) 
+    * `ctime` (the format looks like `Fri Jul 26 11:38:37.712` with milliseconds) 
+    * `iso8601-utc` (the format looks like `2013-07-26T11:38:37.712Z`)
+    * `iso8601-local` (the format looks like `2013-07-26T11:38:37.712+0000`)
 
 
 ### Merge Parameters
@@ -74,3 +82,4 @@ The timezone parameter adjusts the timestamp of the log lines in hours. If one t
 
 
 ### Filter Parameters
+
