@@ -2,11 +2,11 @@ A script to reduce the amount of information from MongoDB log files. **mlogfilte
 
 If several log files are provided, **mlogfilter** will merge them by each timestamp and insert a marker at the beginning of the line, before applying any of the other filters.
 
-## Parameters
+### Parameters
 
 **mlogfilter** has a number of parameters, some of them define filters for individual lines, while others change the behavior or output in general. All the parameters are described below.
 
-### General Parameters
+#### General Parameters
 
 * `-h`, `--help` <br> 
 shows the help text and exits.
@@ -58,7 +58,7 @@ Changes the timestamp format to the specified format. Possible formats are:
     * `iso8601-local` (the format looks like `2013-07-26T11:38:37.712+0000`)
 
 
-### Merge Parameters
+#### Merge Parameters
 
 The following parameters are useful if several log files are provided. **mlogfilter** will merge the files based on the timestamp of each line, before applying any other filters.
 
@@ -82,7 +82,7 @@ The timezone parameter adjusts the timestamp of the log lines in hours. If one t
     This example would move the time of `logfile1.log` four hours into the future, while keeping the time of `logfile2.log` constant. 
 
 
-### Filter Parameters
+#### Filter Parameters
 
 The next set of parameters filter for certain log lines, and lines are only returned if they match all the filters (if `--exclude` is set, a line is returned if it would normally not be returned, i.e. if it does not match one or more of the filters).
 
