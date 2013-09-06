@@ -20,7 +20,10 @@ shows the version number and exits.
 shows extra information about the parser and arguments. This is usually only needed for debugging purposes.
 
 * `--shorten [LENGTH]` <br>
-Will shorten long lines to at most `LENGTH` characters, only showing the beginning and end of a line. If `LENGTH` is not provided, the default is 200. This is useful to ensure that each log line fits into a shell / editor window to compare certain re-occuring values. The line is split in the middle and the excess characters are replaced with `...`.
+will shorten long lines to at most `LENGTH` characters, only showing the beginning and end of a line. If `LENGTH` is not provided, the default is 200. This is useful to ensure that each log line fits into a shell / editor window to compare certain re-occuring values. The line is split in the middle and the excess characters are replaced with `...`.
+
+* `--human` <br>
+makes log lines easier to read for humans. Long numbers will be separated by "thousands" comma separators, and the duration at the end of an operation is augmented with the hours, minutes and seconds for readability. 
 
 * `--exclude` <br>
 This flag will invert the filter, excluding all the lines that match all filters, and only returning the non-matching lines.
@@ -82,4 +85,42 @@ The timezone parameter adjusts the timestamp of the log lines in hours. If one t
 
 
 ### Filter Parameters
+
+The next set of parameters filter for certain log lines, and lines are only returned if they match all the filters (if `--exclude` is set, a line is returned if it would normally not be returned, i.e. if it does not match one or more of the filters).
+
+* `--from [FROM [FROM ...]]`, `--to [TO [TO ...]]` <br>
+These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. The arguments that can passed into these parameters are quite flexible, and are explained below.
+
+    Both `FROM` and `TO` can accept the same format, which is defined as `[DATE] [TIME] [OFFSET]` separated by space. The square brackets indicate that any of these parts can also be omitted. 
+
+    `DATE` can be any of
+
+    * a 3-letter weekday (e.g., `Mon`, `Wed`, `Sun`, ...)
+    * a date as 3-letter month and 1-2 digits day (e.g., `Sep 5`, `Jan 31`, `Aug 08`, ...)
+    * the words: `today`, `now`, `start`, `end`
+
+    `TIME` can be either
+
+    * hours and minutes (e.g., `20:15`, `4:00`, `3:25`, ...)
+    * hours, minutes and seconds (e.g., `13:30:01`, `4:55:55`, ...)
+
+    `OFFSET` is again composed of `OPERATOR``VALUE``UNIT` (not separated by spaces)
+
+    `OPERATOR is either `+` or `-` (the latter requires quotes as it would otherwise be interpreted as another parameter by the argument parser.
+
+    `VALUE` is any number.
+
+    `UNIT` is one of the following:
+
+    * `s`, `sec` 
+    * `m`, `min`
+    * `h`, `hours`  
+    * `d`, `days`
+    * `w`, `weeks`
+    * `mo`, `months`
+    * `y`, `years`
+
+    The `OFFSET` value is added / subtracted from the `DATE``TIME` value if provided.
+
+
 
