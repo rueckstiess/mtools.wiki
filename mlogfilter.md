@@ -88,8 +88,42 @@ The timezone parameter adjusts the timestamp of the log lines in hours. If one t
 
 The next set of parameters filter for certain log lines, and lines are only returned if they match all the filters (if `--exclude` is set, a line is returned if it would normally not be returned, i.e. if it does not match one or more of the filters).
 
+* `--namespace NS` <br>
+filter by namespace `NS`, where `NS` has to be of the form `<database>.<collection>`. Only lines matching this namespace are being returned. Note that the `$` sign can be matched by escaping it with `\$`. Currently, only one namespace can be specified.
+
+    Example: 
+
+        mlogfilter logfile.log --namespace admin.\$cmd --slow 1000
+
+    This will return all admin commands that have been slower than 1 second.
+
+* `--operation OP` <br>
+filter by operation `OP`, where `OR` can be any of `query`, `insert`, `update`, `delete`, `command`, `getmore`. Only the matching operations are returned. Currently, only one operation can be specified.
+
+* `--thread THREAD` <br>
+filter by thread name (marked in square brackets after the timestamp in each line). This is useful to trace a single connection to the database.
+
+    Example: 
+
+        mlogfilter logfile.log --thread conn1234
+
+    This will return all lines that were issued from connection `conn1234`. Note that the initial line marking the opening of a connection (containing `connection accepted`) itself is not on the same thread but on thread `[initandlisten]`.
+
+* `--slow MS`, `--fast MS` <br>
+returns only operations that are slower/faster than `MS` milliseconds. Not all lines in a log file have a duration, those without do not match the filter and are not being returned. 
+
+* `--scan` <br>
+This flag attempts to detect collection scans (not efficiently using an index) and returns only lines that match the detection heuristic. To match, a line has to have an `nscanned` value of 10000 or larger, and the ratio of `n` / `nscanned` must be larger than 100. These values have proven useful to detect collection scans.
+
+* `--word [WORD [WORD ...]]` <br>
+Only lines that contain one or more of the provided words match this filter and are returned. 
+
+    Example: The below line matches all lines that contain any of the words `assert`, `warning`, `error`:
+
+        mlogfilter logfile.log --word assert warning error
+
 * `--from [FROM [FROM ...]]`, `--to [TO [TO ...]]` <br>
-These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. The arguments that can passed into these parameters are quite flexible, and are explained below.
+These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. It is worth mentioning that this feature is implemented with a binary search, making time slicing very fast and efficient. It should always be used if appropriate for the task. The arguments that can be passed into these parameters are quite flexible, and are explained below.
 
     Both `FROM` and `TO` can accept the same format, which is defined as `[DATE] [TIME] [OFFSET]` separated by space. The square brackets indicate that any of these parts can also be omitted. 
 
