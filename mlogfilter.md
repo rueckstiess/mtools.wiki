@@ -91,7 +91,7 @@ The next set of parameters filter for certain log lines, and lines are only retu
 * `--namespace NS` <br>
 filter by namespace `NS`, where `NS` has to be of the form `<database>.<collection>`. Only lines matching this namespace are being returned. Note that the `$` sign can be matched by escaping it with `\$`. Currently, only one namespace can be specified.
 
-    Example: 
+    *Example*: 
 
         mlogfilter logfile.log --namespace admin.\$cmd --slow 1000
 
@@ -103,7 +103,7 @@ filter by operation `OP`, where `OR` can be any of `query`, `insert`, `update`, 
 * `--thread THREAD` <br>
 filter by thread name (marked in square brackets after the timestamp in each line). This is useful to trace a single connection to the database.
 
-    Example: 
+    *Example*: 
 
         mlogfilter logfile.log --thread conn1234
 
@@ -118,7 +118,7 @@ This flag attempts to detect collection scans (not efficiently using an index) a
 * `--word [WORD [WORD ...]]` <br>
 Only lines that contain one or more of the provided words match this filter and are returned. 
 
-    Example: The below line matches all lines that contain any of the words `assert`, `warning`, `error`:
+    *Example*: The below line matches all lines that contain any of the words `assert`, `warning`, `error`:
 
         mlogfilter logfile.log --word assert warning error
 
