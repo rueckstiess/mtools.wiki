@@ -54,7 +54,7 @@ The restarts section will go through the log file and find all server restarts. 
 >        Jul 18 09:14:21 version 2.2.2
 >        Jul 18 15:53:51 version 2.4.6
 >        Jul 18 13:46:39 version 2.4.6
->        Jul 19 19:48:04 version 2.4.6
+>        Jul 19 18:30:04 version 2.4.6
 
 <br>
 ##### Distinct Section
