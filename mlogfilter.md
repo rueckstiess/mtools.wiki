@@ -1,6 +1,6 @@
 A script to reduce the amount of information from MongoDB log files. **mlogfilter** takes one or several MongoDB log files as input, together with some filter parameters, parses the contained log lines and outputs the lines that match according to the filter parameters.  
 
-If several log files are provided, **mlogfilter** will merge them by each timestamp and insert a marker at the beginning of the line, before applying any of the other filters.
+If several log files are provided, **mlogfilter** will merge them by timestamp and insert a marker at the beginning of each line, before applying any of the other filters.
 
 ### Parameters
 
