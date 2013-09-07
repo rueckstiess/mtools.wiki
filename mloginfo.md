@@ -37,6 +37,7 @@ By default, **mloginfo** will output general information about the log file, inc
 In addition to the general information, **mloginfo** also supports different information sections, that can be invoked with an additional parameter. Depending on the section, gathering the information may take some time.
 The sections are described below.
 
+<br>
 ##### Restarts Section
 
 `--restarts` <br>
