@@ -8,25 +8,31 @@ If several log files are provided, **mlogfilter** will merge them by each timest
 
 #### General Parameters
 
+###### Help
 `-h`, `--help` <br>
 shows the help text and exits.
 
+###### Version
 `--version` <br>
 shows the version number and exits.
 
+###### Verbosity 
 `--verbose` <br>
 shows extra information about the parser and arguments. This is usually only needed for debugging purposes.
-<p>
 
+###### Shorten Log Lines
 `--shorten [LENGTH]` <br>
 will shorten long lines to at most `LENGTH` characters, only showing the beginning and end of a line. If `LENGTH` is not provided, the default is 200. This is useful to ensure that each log line fits into a shell / editor window to compare certain re-occuring values. The line is split in the middle and the excess characters are replaced with `...`.
 
+###### Human Readability
 `--human` <br>
 makes log lines easier to read for humans. Long numbers will be separated by "thousands" comma separators, and the duration at the end of an operation is augmented with the hours, minutes and seconds for readability. 
 
+###### Exclude Log Lines
 `--exclude` <br>
 This flag will invert the filter, excluding all the lines that match all filters, and only returning the non-matching lines.
 
+###### JSON Output
 `--json` <br>
 If this flag is used, the output will be in JSON format instead of the regular log line string. Use this in conjunction with MongoDB's `mongoimport` to store the log file data in a MongoDB database.
 
@@ -40,7 +46,7 @@ The values that are extracted and stored as separate fields in the resulting JSO
 > then be read my `mongoimport`. The data is stored in the database `test`, collection `mycoll`. Each log line
 > will be stored as a separate document. 
 
-<br>
+###### Timestamp Format
 `--timestamp-format FORMAT` <br>
 Changes the timestamp format to the specified format. Possible formats are:
 
@@ -54,6 +60,7 @@ Changes the timestamp format to the specified format. Possible formats are:
 
 The following parameters are useful if several log files are provided. **mlogfilter** will merge the files based on the timestamp of each line, before applying any other filters.
 
+###### Merge Markers
 `--markers [M [M ...]]` <br>
 Markers help distinguish the source of merged log lines. Each merged line is preceded with a marker that indicates the original file. By default, the marker type is `filename`. Another marker type can be specified, or custom markers can be provided. These are the available marker types:
 
@@ -64,6 +71,7 @@ Markers help distinguish the source of merged log lines. Each merged line is pre
 
 Custom markers are also possible. Make sure the number of specified markers is the same as the number of provided log files.
 
+###### Timezone Adjustments
 `--timezone [N [N ...]]` <br>
 The timezone parameter adjusts the timestamp of the log lines in hours. If one timezone value is provided, it is applied globally to all log lines. You can also adjust individual log files by providing the same number of timezone parameters as log files. Each logfile is adjusted individually. For negative adjustments, the value has to be quoted, e.g. `"-2"`.
 
@@ -79,6 +87,7 @@ The timezone parameter adjusts the timestamp of the log lines in hours. If one t
 
 The next set of parameters filter for certain log lines, and lines are only returned if they match all the filters (if `--exclude` is set, a line is returned if it would normally not be returned, i.e. if it does not match one or more of the filters).
 
+###### Namespace
 `--namespace NS` <br>
 filter by namespace `NS`, where `NS` has to be of the form `<database>.<collection>`. Only lines matching this namespace are being returned. Note that the `$` sign can be matched by escaping it with `\$`. Currently, only one namespace can be specified.
 
@@ -88,10 +97,11 @@ filter by namespace `NS`, where `NS` has to be of the form `<database>.<collecti
 > 
 > This will return all admin commands that have been slower than 1 second.
 
-<br>
+###### Operation
 `--operation OP` <br>
 filter by operation `OP`, where `OR` can be any of `query`, `insert`, `update`, `delete`, `command`, `getmore`. Only the matching operations are returned. Currently, only one operation can be specified.
 
+###### Thread
 `--thread THREAD` <br>
 filter by thread name (marked in square brackets after the timestamp in each line). This is useful to trace a single connection to the database.
 
@@ -103,13 +113,15 @@ filter by thread name (marked in square brackets after the timestamp in each lin
 > the opening of a connection (containing `connection accepted`) itself is not on the same thread but on 
 > thread `[initandlisten]`.
 
-<br>
+###### Duration 
 `--slow MS`, `--fast MS` <br>
 returns only operations that are slower/faster than `MS` milliseconds. Not all lines in a log file have a duration, those without do not match the filter and are not being returned. 
 
+###### Collection Scans
 `--scan` <br>
 This flag attempts to detect collection scans (not efficiently using an index) and returns only lines that match the detection heuristic. To match, a line has to have an `nscanned` value of 10000 or larger, and the ratio of `n` / `nscanned` must be larger than 100. These values have proven useful to detect collection scans.
 
+###### Keywords
 `--word [WORD [WORD ...]]` <br>
 Only lines that contain one or more of the provided words match this filter and are returned. 
 
@@ -119,7 +131,7 @@ Only lines that contain one or more of the provided words match this filter and 
 > 
 > The below line matches all lines that contain any of the words `assert`, `warning`, `error`:
 
-<br>
+###### Time Slicing
 `--from [FROM [FROM ...]]`, `--to [TO [TO ...]]` <br>
 These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. It is worth mentioning that this feature is implemented with a binary search, making time slicing very fast and efficient. It should always be used if appropriate for the task. The arguments that can be passed into these parameters are quite flexible, and are explained below.
 
