@@ -46,6 +46,7 @@ The values that are extracted and stored as separate fields in the resulting JSO
 > then be read my `mongoimport`. The data is stored in the database `test`, collection `mycoll`. Each log line
 > will be stored as a separate document. 
 
+<br>
 ###### Timestamp Format
 `--timestamp-format FORMAT` <br>
 Changes the timestamp format to the specified format. Possible formats are:
@@ -97,6 +98,7 @@ filter by namespace `NS`, where `NS` has to be of the form `<database>.<collecti
 > 
 > This will return all admin commands that have been slower than 1 second.
 
+<br>
 ###### Operation
 `--operation OP` <br>
 filter by operation `OP`, where `OR` can be any of `query`, `insert`, `update`, `delete`, `command`, `getmore`. Only the matching operations are returned. Currently, only one operation can be specified.
@@ -113,6 +115,7 @@ filter by thread name (marked in square brackets after the timestamp in each lin
 > the opening of a connection (containing `connection accepted`) itself is not on the same thread but on 
 > thread `[initandlisten]`.
 
+<br>
 ###### Duration 
 `--slow MS`, `--fast MS` <br>
 returns only operations that are slower/faster than `MS` milliseconds. Not all lines in a log file have a duration, those without do not match the filter and are not being returned. 
@@ -131,6 +134,7 @@ Only lines that contain one or more of the provided words match this filter and 
 > 
 > The below line matches all lines that contain any of the words `assert`, `warning`, `error`:
 
+<br>
 ###### Time Slicing
 `--from [FROM [FROM ...]]`, `--to [TO [TO ...]]` <br>
 These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. It is worth mentioning that this feature is implemented with a binary search, making time slicing very fast and efficient. It should always be used if appropriate for the task. The arguments that can be passed into these parameters are quite flexible, and are explained below.
