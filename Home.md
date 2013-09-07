@@ -1,3 +1,5 @@
+# mtools
+
 **mtools** is a collection of helper scripts to parse and filter MongoDB log files (mongod, mongos), visualize log files and quickly set up complex MongoDB test environments on a local machine.
 
 ### What's in the box?
