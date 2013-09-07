@@ -19,4 +19,4 @@ visualize logfiles with different types of plots (requires matplotlib)
 creates a self-contained html file that shows a visualization in a web browser (as an alternative to mplotqueries)
 
 [mlaunch](./wiki/mlaunch) <br>
-a script to quickly spin up local mongod/mongos environments (requires pymongo)
+a script to quickly spin up local test environments, including replica sets and sharded systems (requires pymongo)
