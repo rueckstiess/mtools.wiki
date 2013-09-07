@@ -60,7 +60,7 @@ The restarts section will go through the log file and find all server restarts. 
 ##### Distinct Section
 
 `--distinct` <br>
-The distinct section goes through the log file and group all the lines together by the type of message (it uses the "log2code" grouping). It will then output a line per group, sorted by the largest group descending. This will return a good overview of the log file of what kind of lines appear in the file. 
+The distinct section goes through the log file and group all the lines together by the type of message (it uses the "log2code" matcher). It will then output a line per group, sorted by the largest group descending. This will return a good overview of the log file of what kind of lines appear in the file. 
 
 This operation can take some time if the log file is big.
 
