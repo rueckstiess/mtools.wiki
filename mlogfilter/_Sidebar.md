@@ -1,4 +1,4 @@
-<span style="fontsize:14px">[**Home**](./) > **mlogfilter**</span>
+[**Home**](./) > **mlogfilter**
 
 **General Parameters** <br>
 [`--help`](./mlogfilter#help) prints help <br>
