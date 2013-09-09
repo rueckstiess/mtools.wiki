@@ -8,10 +8,10 @@ If several log files are provided, **mlogfilter** will merge them by timestamp a
                [--verbose] [--shorten [LENGTH]]
                [--human] [--exclude] [--json]
                [--timestamp-format {ctime-pre2.4, ctime, iso8601-utc, iso8601-local}]
-               [--markers MARKERS [MARKERS ...]] [--timezone [N [N ...]]]
+               [--markers MARKERS [MARKERS ...]] [--timezone N [N ...]]
                [--namespace NS] [--operation OP] [--thread THREAD]
                [--slow [SLOW]]  [--fast [FAST]] [--scan]
-               [--word [WORD [WORD ...]]]
+               [--word WORD [WORD ...]]
                [--from FROM [FROM ...]] [--to TO [TO ...]]
 
 **mlogfilter** can also be used with shell pipe syntax:
