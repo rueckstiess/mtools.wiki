@@ -10,3 +10,13 @@ The script will read a logfile, process the data and write a self-contained html
 
     mlogfilter logfile [parameters] | mlogvis
 
+
+### General Parameters
+
+###### Help
+`-h`, `--help` <br>
+shows the help text and exits.
+
+###### Version
+`--version` <br>
+shows the version number and exits.

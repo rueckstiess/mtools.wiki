@@ -1,5 +1,13 @@
 [**Home**](./) > **mlogvis**
 
 **General Parameters** <br>
-[`--help`](./mlogvis#help) prints help <br>
-[`--version`](./mlogvis#version) prints version <br>
+[`--help`](./mloginfo#help) prints help <br>
+[`--version`](./mloginfo#version) prints version <br>
+
+
+[**Default Information**](./mloginfo#default-information) <br>
+
+**Sections** <br>
+[`--restarts`](./mloginfo#restarts-section) shows restart time and version <br>
+[`--distinct`](./mloginfo#distinct-section) shows distinct list of log lines <br>
+[`--connections`](./mloginfo#connections-section) shows connections statistics <br>
