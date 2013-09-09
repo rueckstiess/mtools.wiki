@@ -6,22 +6,22 @@
 
 
 **Groupings** <br>
-[`namespace`](./mplotqueries#namespace) default for single file
-[`filename`](./mplotqueries#filename) default for multiple files
-[`operation`](./mplotqueries#operation) group by operations
-[`thread`](./mplotqueries#thread) group by thread
-[`log2code`](./mplotqueries#log2code) some plot types
+[`namespace`](./mplotqueries#namespace) default for single file <br>
+[`filename`](./mplotqueries#filename) default for multiple files <br>
+[`operation`](./mplotqueries#operation) group by operations <br>
+[`thread`](./mplotqueries#thread) group by thread <br>
+[`log2code`](./mplotqueries#log2code) some plot types <br>
 
 **Plot Types** <br>
-[Scatter Plot](./mplotqueries#scatter-plot)
-[Histogram Plot](./mplotqueries#histogram-plot)
-[Connection Churn Plot](./mplotqueries#connection-churn-plot)
-[Replica Set State Plot](./mplotqueries#replica-set-state-plot)
-[Scan Ratio Plot](./mplotqueries#scan-ratio-plot)
-[Event Plot](./mplotqueries#event-plot)
-[Range Plot](./mplotqueries#range-plot)
+[Scatter Plot](./mplotqueries#scatter-plot) <br>
+[Histogram Plot](./mplotqueries#histogram-plot) <br>
+[Connection Churn Plot](./mplotqueries#connection-churn-plot) <br>
+[Replica Set State Plot](./mplotqueries#replica-set-state-plot) <br>
+[Scan Ratio Plot](./mplotqueries#scan-ratio-plot) <br>
+[Event Plot](./mplotqueries#event-plot) <br>
+[Range Plot](./mplotqueries#range-plot) <br>
 
 **Overlays** <br>
-[`--overlay add`](./mplotqueries#add-overlay)
-[`--overlay list`](./mplotqueries#list-overlay)
-[`--overlay reset`](./mplotqueries#reset-overlays)
+[`--overlay add`](./mplotqueries#add-overlay) <br>
+[`--overlay list`](./mplotqueries#list-overlay) <br>
+[`--overlay reset`](./mplotqueries#reset-overlays) <br>
