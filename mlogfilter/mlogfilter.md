@@ -75,7 +75,7 @@ Changes the timestamp format to the specified format. Possible formats are:
 The following parameters are useful if several log files are provided. **mlogfilter** will merge the files based on the timestamp of each line, before applying any other filters.
 
 ###### Merge Markers
-`--markers [M [M ...]]` <br>
+`--markers M [M ...]` <br>
 Markers help distinguish the source of merged log lines. Each merged line is preceded with a marker that indicates the original file. By default, the marker type is `filename`. Another marker type can be specified, or custom markers can be provided. These are the available marker types:
 
 * `filename` (the original filename in curly braces)
@@ -86,7 +86,7 @@ Markers help distinguish the source of merged log lines. Each merged line is pre
 Custom markers are also possible. Make sure the number of specified markers is the same as the number of provided log files.
 
 ###### Timezone Adjustments
-`--timezone [N [N ...]]` <br>
+`--timezone N [N ...]` <br>
 The timezone parameter adjusts the timestamp of the log lines in hours. If one timezone value is provided, it is applied globally to all log lines. You can also adjust individual log files by providing the same number of timezone parameters as log files. Each logfile is adjusted individually. For negative adjustments, the value has to be quoted, e.g. `"-2"`.
 
 > ###### Example
@@ -149,7 +149,7 @@ Only lines that contain one or more of the provided words match this filter and 
 
 <br>
 ###### Time Slicing
-`--from [FROM [FROM ...]]`, `--to [TO [TO ...]]` <br>
+`--from FROM [FROM ...]`, `--to TO [TO ...]` <br>
 These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. It is worth mentioning that this feature is implemented with a binary search, making time slicing very fast and efficient. It should always be used if appropriate for the task. The arguments that can be passed into these parameters are quite flexible, and are explained below.
 
 Both `FROM` and `TO` can accept the same format, which is defined as `[DATE] [TIME] [OFFSET]` separated by space. The square brackets indicate that any of these parts can also be omitted. 
