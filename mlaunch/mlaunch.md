@@ -71,9 +71,71 @@ Will set the path where **mlaunch** looks for the binaries of `mongod` and `mong
 > 
 > This command will look for the `mongod` binary in `./build/bin/mongod` instead of the default location.
 
-
+<br>
 ###### Data Directory
 `--dir DIR` <br>
 This parameter changes the directory where **mlaunch** stores its data and log files. By default, the directory is the local directory `./data`, below the current working directory. 
+
+
+### Replica Set Parameters
+
+The following parameters change how a replica set is set up. These parameters require that you picked the `--replicaset` option from the [required parameters](./mlaunch#required-parameters).
+
+
+###### Number of Nodes
+`--nodes N` <br>
+Specifies the number of data-bearing nodes (arbiters not included) for this replica set. The default value is 3.
+
+> ###### Example
+>     
+>     mlaunch --replicaset --nodes 5
+> 
+> This command starts 5 mongod instances and configures them to one replica set. 
+
+<br>
+###### Arbiter
+`--arbiter`
+If this parameter is present, an additional arbiter is added to the replica set. Currently, **mlaunch** only supports adding one arbiter. Additional arbiters can be started and added to the replica set manually.
+
+> ###### Example
+>     
+>     mlaunch --replicaset --nodes 2 --arbiter
+> 
+> This command starts 2 data-bearing mongod instances and adds one arbiter to the replica set, for a total of 3 voting nodes.
+
+<br>
+###### Replica Set Name
+`--name NAME` <br>
+This option lets you modify the name of the replica set. This will change both the name and the sub-directory of the `dbpath`. This option is only allowed for a single replica sets and will not work in sharded setups, where replica set names are given automatically. The default name is `replset`.
+
+> ###### Example
+>     
+>     mlaunch --replicaset --name "my_rs_1"
+> 
+> This command will create a replica set with the name `my_rs_1` and will also store the dbpath and log files under `./data/my_rs_1`. 
+
+<br>
+### Sharding Parameters 
+
+The following parameters influence the setup of a sharded environment. Each shard will be a copy of the previously specified setup, be it a single instance or a replica set.
+
+###### Shards
+`--sharded [S [S ...]]` <br>
+If this parameter is provided, sharding is enabled and **mlaunch** will create the specified number of shards and add the shards together to a sharded cluster. The parameter can work in two ways: Either by specifying a single number, which is the number of shards, or by specifying a list of shard names. 
+
+> ###### Example
+>     
+>     mlaunch --single --sharded 3
+>
+> This command will create an environment of 3 shards, each consisting of a single stand-alone node. The shard names are `shard01`, `shard02`, `shard03`. 
+> It will also create 1 config server and 1 mongos per default.
+
+<br>
+> ###### Example
+>     
+>     mlaunch --replicaset --sharded tic tac toe
+> 
+> This command will create 3 shards, named `tic`, `tac` and `toe`. Each shard will consist of a replica set of (per default) 3 nodes. It will also create 
+> 1 config server and 1 mongos per default.
 
 
