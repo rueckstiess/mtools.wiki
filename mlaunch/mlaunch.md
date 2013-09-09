@@ -3,7 +3,7 @@
 
 ### Required Parameters
 
-**mlaunch** requires exactly one of the following parameters to run. They are mutually exclusive and one must be specified for each mlaunch execution.
+**mlaunch** requires exactly one of the following parameters to run: `--single`, `--replicaset`, `--restart`. They are mutually exclusive and one must be specified for each **mlaunch** execution.
 
 ###### Single Node
 `--single` <br>
@@ -14,7 +14,6 @@ This parameter will create a single stand-alone node. If `--sharded` is also spe
 >     mlaunch --single
 > 
 > This command would start a single mongod instance on port 27017.
-
 <br>
 ###### Replica Set 
 `--replicaset` <br>
@@ -25,7 +24,6 @@ This parameter will create a replica set rather than a single node. Other [repli
 >     mlaunch --replicaset
 > 
 > This command would start a replica set with (by default) 3 nodes on ports 27017, 27018, 27019.
-
 <br>
 ###### Restart
 `--restart`, `--restore` <br>

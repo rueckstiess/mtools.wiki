@@ -3,7 +3,7 @@
 **Required Parameters (pick one)** <br>
 [`--single`](./mlaunch#single) creates stand-alone node <br>
 [`--replicaset`](./mlaunch#replicaset) creates replica set <br>
-[`--restart/--restore`](./mlaunch#restart) restart previous setup <br>
+[`--restart`](./mlaunch#restart) restarts previous setup <br>
 
 **General Parameters** <br>
 [`--help`](./mlaunch#help) prints help <br>
