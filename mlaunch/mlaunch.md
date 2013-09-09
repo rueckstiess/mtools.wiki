@@ -28,8 +28,8 @@ This parameter will create a replica set rather than a single node. Other [repli
 
 <br>
 ###### Restart
-`--restart`, `--restore` <br>
-Either of these options will search for a `.mlaunch` directory under the given "`--dir`" directory (by default `./data`, see [Data Directory](./mlaunch#data-directory). This is where **mlaunch** stores information about previous setups. If such a directory exists, **mlaunch** will restart the same setup as before. This is useful if you need to tear down and bring up the same environment multiple times.
+`--restart`, `--restore` (alias) <br>
+Either of these options will search for a `.mlaunch` directory under the given "`--dir`" directory (by default `./data`, see [Data Directory](./mlaunch#data-directory)). This is where **mlaunch** stores information about previous starts. If such a directory exists, **mlaunch** will restart the same setup as before. This is useful if you need to tear down and bring up the same environment multiple times.
 
 
 ### General Parameters
@@ -44,7 +44,7 @@ shows the version number and exits.
 
 ###### Verbosity 
 `--verbose` <br>
-prints how each of the instances was launched.
+In addition to launching the specified setup, this parameter will print how each of the instances was launched.
 
 ###### Start Port 
 `--port PORT` <br>
@@ -59,7 +59,7 @@ Uses `PORT` as the start port number for the first instance, and increases the n
 <br>
 ###### Authentication
 `--authentication` <br>
-This parameter enables authentication on your setup. It will both work with single instances (`--auth`) as well as replica sets and sharded environments (`--keyFile`). There is no need to additionally specify a keyfile, a random keyfile will be generated for you.
+This parameter enables authentication on your setup. It will transparently work with single instances (that require `--auth`) as well as replica sets and sharded environments (that require `--keyFile`). There is no need to additionally specify a keyfile, a random keyfile will be generated for you.
 
 ###### Binary Path
 `--binarypath PATH` <br>
@@ -71,7 +71,7 @@ Will set the path where **mlaunch** looks for the binaries of `mongod` and `mong
 > 
 > This command will look for the `mongod` binary in `./build/bin/mongod` instead of the default location.
 
-<br>
+
 ###### Data Directory
 `--dir DIR` <br>
 This parameter changes the directory where **mlaunch** stores its data and log files. By default, the directory is the local directory `./data`, below the current working directory. 
