@@ -130,6 +130,7 @@ If this parameter is provided, sharding is enabled and **mlaunch** will create t
 > This command will create an environment of 3 shards, each consisting of a single stand-alone node. The shard names are `shard01`, `shard02`, `shard03`. 
 > It will also create 1 config server and 1 mongos per default.
 
+&nbsp;
 
 > ###### Example
 >     
