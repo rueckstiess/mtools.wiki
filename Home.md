@@ -15,7 +15,7 @@ info about log file: start and end time, version, binary, special sections like 
 mplotqueries <br>
 visualize logfiles with different types of plots (requires matplotlib)
 
-mlogvis <br>
+[mlogvis](./wiki/mlogvis) <br>
 creates a self-contained html file that shows a visualization in a web browser (as an alternative to mplotqueries)
 
 [mlaunch](./wiki/mlaunch) <br>
