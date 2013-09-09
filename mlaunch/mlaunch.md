@@ -3,9 +3,9 @@ This tool lets you quickly spin up MongoDB environments on your local machine. I
 ### Usage
 
     mlaunch [-h] [--version] (--single | --replicaset | --restart)
-            [--nodes NUM] [--arbiter] [--name NAME] [--sharded S [S ...]]
-            [--config N] [--mongos N] [--dir DIR] [--verbose]
-            [--port PORT] [--authentication] [--binarypath PATH]
+            [--verbose] [--dir DIR] [--port PORT] [--authentication] [--binarypath PATH]
+            [--nodes NUM] [--arbiter] [--name NAME] 
+            [--sharded S [S ...]] [--config N] [--mongos N]  
 
 
 ### Required Parameters
