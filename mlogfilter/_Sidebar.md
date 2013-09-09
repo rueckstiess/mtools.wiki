@@ -1,6 +1,8 @@
-#### mlogfilter
+**mlogfilter**
 
-**General Parameters**
-`--help`
-`--version`
-`--verbose`
+**General Parameters** <br>
+[`--help`][mlogfilter#help] 
+[`--version`][mlogfilter#version]
+[`--verbose`][mlogfilter#verbosity]
+
+
