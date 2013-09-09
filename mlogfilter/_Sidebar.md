@@ -1,4 +1,4 @@
-**mlogfilter**
+<span style="fontsize:12px">[**Home**](./) > **mlogfilter**</span>
 
 **General Parameters** <br>
 [`--help`](./mlogfilter#help) prints help <br>
@@ -18,8 +18,8 @@
 [`--namespace`](./mlogfilter#namespace) filters by namespace <br>
 [`--operation`](./mlogfilter#operation) filters by operation <br>
 [`--thread`](./mlogfilter#thread) filters by thread <br>
-[`--slow / --fast`](./mlogfilter#duration) filters by duration <br>
+[`--slow/--fast`](./mlogfilter#duration) filters by duration <br>
 [`--scan`](./mlogfilter#collection-scans) finds collection scans <br>
 [`--word`](./mlogfilter#keywords) filters by keywords (OR) <br>
-[`--from / --to`](./mlogfilter#time-slicing) slices log file by time <br>
+[`--from/--to`](./mlogfilter#time-slicing) slices log file by time <br>
 
