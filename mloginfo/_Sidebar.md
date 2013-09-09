@@ -1,4 +1,4 @@
-[**Home**](./) > **mlogvis**
+[**Home**](./) > **mloginfo**
 
 **General Parameters** <br>
 [`--help`](./mloginfo#help) prints help <br>

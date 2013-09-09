@@ -1,4 +1,4 @@
-[**Home**](./) > **mlaunch**
+[**Home**](./) > **mlogvis**
 
 **General Parameters** <br>
 [`--help`](./mlaunch#help) prints help <br>
