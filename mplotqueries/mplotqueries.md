@@ -2,11 +2,16 @@
 
 ### Usage
 
-    mlogvis [-h] [--version] logfile
+    mplotqueries [-h] [--version] logfile [logfile ...]
+                 [--group GROUP]
+                 [--logscale]
+                 [--type {nscanned/n,rsstate,connchurn,histogram,range,scatter,event}]
+                 [--overlay [{add,list,reset}]]
+                 [additional plot type parameters]
 
-**mlogvis** can also be used with shell pipe syntax:
+**mplotqueries** can also be used with shell pipe syntax:
 
-    mlogfilter logfile [parameters] | mlogvis
+    mlogfilter logfile [parameters] | mplotqueries --type histogram
 
 
 ### General Parameters
@@ -20,7 +25,7 @@ shows the help text and exits.
 shows the version number and exits.
 
 
-###### Groupings
+### Groupings
 `--group GROUP` <br>
 The group parameter specifies, what the data should be grouped on. Grouping can have different meaning for the various plots below, but generally, groups are represented by color. A scatter plot would choose one color for each group. A histogram plot would also choose a color per group, but additionally stack the histogrammed groups on top of each other. Some plots don't support grouping at all. See the [plot types](./mplotqueries#plot-types) below for information about their grouping behavior.
 
