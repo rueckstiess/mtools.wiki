@@ -138,7 +138,7 @@ returns only operations that are slower/faster than `MS` milliseconds. Not all l
 This flag attempts to detect collection scans (not efficiently using an index) and returns only lines that match the detection heuristic. To match, a line has to have an `nscanned` value of 10000 or larger, and the ratio of `n` / `nscanned` must be larger than 100. These values have proven useful to detect collection scans.
 
 ###### Keywords
-`--word [WORD [WORD ...]]` <br>
+`--word WORD [WORD ...]` <br>
 Only lines that contain one or more of the provided words match this filter and are returned. 
 
 > ###### Example 
