@@ -1,8 +1,8 @@
-This tool lets you quickly spin up MongoDB environments on your local machine. It supports various configurations of stand-alone servers, replica sets and sharded clusters. In addition to all the listed parameters of **mlaunch** below, you can pass any arbitrary options that a `mongos` or `mongod` binary would understand, and **mlaunch** will pass them on to the correct binary. 
+This tool lets you quickly spin up MongoDB environments on your local machine. It supports various configurations of stand-alone servers, replica sets and sharded clusters. In addition to all the listed parameters of **mlaunch** below, you can pass in any arbitrary options that a `mongos` or `mongod` binary would understand, and **mlaunch** will pass them on to the correct binary. 
 
 ### Required Parameters
 
-**mlaunch** requires _exactly one_ of the following parameters to run: `--single`, `--replicaset`, `--restart`. They are mutually exclusive and one must be specified for each **mlaunch** execution.
+**mlaunch** requires _exactly one_ of the following parameters to run: `--single`, `--replicaset` or `--restart`. They are mutually exclusive and one must be specified for each **mlaunch** execution.
 
 ###### Single Node
 `--single` <br>
@@ -45,6 +45,10 @@ shows the version number and exits.
 `--verbose` <br>
 In addition to launching the specified setup, this parameter will print how each of the instances was launched.
 
+###### Data Directory
+`--dir DIR` <br>
+This parameter changes the directory where **mlaunch** stores its data and log files. By default, the directory is the local directory `./data`, below the current working directory. 
+
 ###### Start Port 
 `--port PORT` <br>
 Uses `PORT` as the start port number for the first instance, and increases the number by one for each additional instance (mongod/mongos). By default, the start port value is MongoDB's standard port 27017. Use this parameter to start several setups in parallel on different port ranges. 
@@ -62,7 +66,7 @@ This parameter enables authentication on your setup. It will transparently work 
 
 ###### Binary Path
 `--binarypath PATH` <br>
-Will set the path where **mlaunch** looks for the binaries of `mongod` and `mongos` to the provided `PATH`. By default, the PATH environment variable is used to determine which binary is started. You can use this option to overwrite the default setting. This is useful for example if you compile your own source code and want mlaunch to use the compiled version.
+Will set the path where **mlaunch** looks for the binaries of `mongod` and `mongos` to the provided `PATH`. By default, the $PATH environment variable is used to determine which binary is started. You can use this option to overwrite the default setting. This is useful for example if you compile your own source code and want mlaunch to use the compiled version.
 
 > ###### Example
 >     
@@ -71,10 +75,6 @@ Will set the path where **mlaunch** looks for the binaries of `mongod` and `mong
 > This command will look for the `mongod` binary in `./build/bin/mongod` instead of the default location.
 
 <br>
-###### Data Directory
-`--dir DIR` <br>
-This parameter changes the directory where **mlaunch** stores its data and log files. By default, the directory is the local directory `./data`, below the current working directory. 
-
 
 ### Replica Set Parameters
 
@@ -119,7 +119,7 @@ This option lets you modify the name of the replica set. This will change both t
 The following parameters influence the setup of a sharded environment. Each shard will be a copy of the previously specified setup, be it a single instance or a replica set.
 
 ###### Shards
-`--sharded [S [S ...]]` <br>
+`--sharded S [S ...]` <br>
 If this parameter is provided, sharding is enabled and **mlaunch** will create the specified number of shards and add the shards together to a sharded cluster. The parameter can work in two ways: Either by specifying a single number, which is the number of shards, or by specifying a list of shard names. 
 
 > ###### Example
@@ -136,5 +136,11 @@ If this parameter is provided, sharding is enabled and **mlaunch** will create t
 > 
 > This command will create 3 shards, named `tic`, `tac` and `toe`. Each shard will consist of a replica set of (per default) 3 nodes. It will also create 
 > 1 config server and 1 mongos per default.
+
+`--config N` <br>
+This parameter determines, how many config servers are launched in a sharded environment. The default number is 1. The only valid options for `N` are 1 or 3.
+
+`--mongos N` <br>
+This parameter determines, how many `mongos` instances are launched in a sharded environment. The default number is 1. With this setting, the default can be changed to `N` mongos instances.
 
 
