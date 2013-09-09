@@ -12,7 +12,7 @@ slices log files by time, merges log files, filters slow queries, finds table sc
 [mloginfo](./wiki/mloginfo) <br>
 returns info about log file, like start and end time, version, binary, special sections like restarts, connections, ...
 
-mplotqueries <br>
+[mplotqueries](./wiki/mplotqueries) <br>
 visualize logfiles with different types of plots (requires matplotlib)
 
 [mlogvis](./wiki/mlogvis) <br>
