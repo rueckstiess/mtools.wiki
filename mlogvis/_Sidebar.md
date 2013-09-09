@@ -1,5 +1,5 @@
 [**Home**](./) > **mlogvis**
 
 **General Parameters** <br>
-[`--help`](./mlaunch#help) prints help <br>
-[`--version`](./mlaunch#version) prints version <br>
+[`--help`](./mlogvis#help) prints help <br>
+[`--version`](./mlogvis#version) prints version <br>
