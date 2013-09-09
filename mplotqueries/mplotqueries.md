@@ -27,7 +27,7 @@ shows the version number and exits.
 
 ### Groupings
 `--group GROUP` <br>
-The group parameter specifies, what the data should be grouped on. Grouping can have different meaning for the various plots below, but generally, groups are represented by color. A scatter plot would choose one color for each group. A histogram plot would also choose a color per group, but additionally stack the histogrammed groups on top of each other. Some plots don't support grouping at all. See the [plot types](./mplotqueries#plot-types) below for information about their grouping behavior.
+The group parameter specifies what the data should be grouped on. Grouping can have different meaning for the various plots below, but generally, groups are represented by color. A scatter plot would choose one color for each group. A histogram plot would also choose a color per group, but additionally stack the histogrammed groups on top of each other. Some plots don't support grouping at all. See the [plot types](./mplotqueries#plot-types) below for information about their grouping behavior.
 
 The following values are possible for `GROUP` for most plots (some plots may not support all groups)
 * `namespace` (default for single file)
