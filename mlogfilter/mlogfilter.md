@@ -14,6 +14,10 @@ If several log files are provided, **mlogfilter** will merge them by timestamp a
                [--word [WORD [WORD ...]]]
                [--from FROM [FROM ...]] [--to TO [TO ...]]
 
+**mlogfilter** can also be used with shell pipe syntax:
+
+    cat logfile | mlogfilter [parameters]
+
 
 ### Parameters
 

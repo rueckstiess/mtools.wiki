@@ -1,6 +1,13 @@
 **mloginfo** takes a log file and reports [default information](./mloginfo#default-information) about the logfile. The script also has some options for additional [information sections](./mloginfo#sections). 
 
 
+### Usage
+
+    mloginfo [-h] [--version] logfile
+             [--verbose] 
+             [--restarts] [--distinct] [--connections]
+
+
 ### General Parameters
 
 ###### Help
