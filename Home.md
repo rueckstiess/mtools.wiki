@@ -6,17 +6,17 @@
 
 The following tools are in the mtools collection:
 
-####[mlogfilter](./wiki/mlogfilter) <br>
-slice log files by time, merge log files, filter slow queries, find table scans, shorten log lines
+[mlogfilter](./wiki/mlogfilter) <br>
+slices log files by time, merges log files, filters slow queries, finds table scans, shortens log lines, filters by other atributes
 
-####[mloginfo](./wiki/mloginfo) <br>
-info about log file: start and end time, version, binary, special sections like restarts, connections, ...
+[mloginfo](./wiki/mloginfo) <br>
+returns info about log file, like start and end time, version, binary, special sections like restarts, connections, ...
 
-###mplotqueries <br>
+mplotqueries <br>
 visualize logfiles with different types of plots (requires matplotlib)
 
-####[mlogvis](./wiki/mlogvis) <br>
+[mlogvis](./wiki/mlogvis) <br>
 creates a self-contained html file that shows a visualization in a web browser (as an alternative to mplotqueries)
 
-####[mlaunch](./wiki/mlaunch) <br>
+[mlaunch](./wiki/mlaunch) <br>
 a script to quickly spin up local test environments, including replica sets and sharded systems (requires pymongo)
