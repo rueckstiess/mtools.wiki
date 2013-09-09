@@ -5,8 +5,8 @@
     mplotqueries [-h] [--version] logfile [logfile ...]
                  [--group GROUP]
                  [--logscale]
-                 [--type {nscanned/n,rsstate,connchurn,histogram,range,scatter,event}]
-                 [--overlay [{add,list,reset}]]
+                 [--type {nscanned/n,rsstate,connchurn,histogram,range,scatter,event} ]
+                 [--overlay [ {add,list,reset} ]]
                  [additional plot type parameters]
 
 **mplotqueries** can also be used with shell pipe syntax:
