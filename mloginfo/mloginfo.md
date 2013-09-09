@@ -93,3 +93,13 @@ If some lines can't be matched with the "log2code" matcher, the number of unmatc
 ##### Connection Section
 
 `--connection` <br>
+
+
+> ###### Example
+> 
+>
+>     mloginfo logfile.log --connections
+>     
+> In addition to the default information, this command also outputs information about opened and closed
+> connections in this log file. 
+> 
