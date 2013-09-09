@@ -154,7 +154,7 @@ Only lines that contain one or more of the provided words match this filter and 
 <br>
 ###### Time Slicing
 `--from FROM [FROM ...]`, `--to TO [TO ...]` <br>
-These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. It is worth mentioning that this feature is implemented with a binary search, making time slicing very fast and efficient. It should always be used if appropriate for the task. The arguments that can be passed into these parameters are quite flexible, and are explained below.
+These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. This feature is implemented using binary search, making time slicing very fast and efficient. It should always be used if appropriate for the task. The arguments that can be passed into these parameters are quite flexible, and are explained below.
 
 Both `FROM` and `TO` can accept the same format, which is defined as `[DATE] [TIME] [OFFSET]` separated by space. The square brackets indicate that any of these parts can also be omitted. 
 
