@@ -5,7 +5,7 @@
 [`--version`](./mplotqueries#version) prints version <br>
 
 
-**Groupings** <br>
+**Groupings `--group`** <br>
 [`namespace`](./mplotqueries#namespace) default for single file <br>
 [`filename`](./mplotqueries#filename) default for multiple files <br>
 [`operation`](./mplotqueries#operation) group by operations <br>
