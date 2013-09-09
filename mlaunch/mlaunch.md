@@ -26,7 +26,7 @@ This parameter will create a replica set rather than a single node. Other [repli
 > This command would start a replica set with (by default) 3 nodes on ports 27017, 27018, 27019.
 
 <br>
-###### Restart
+###### Restart Existing Environment
 `--restart`, `--restore` (alias) <br>
 Either of these options will search for a `.mlaunch` directory under the given "`--dir`" directory (by default `./data`, see [Data Directory](./mlaunch#data-directory)). This is where **mlaunch** stores information about previous starts. If such a directory exists, **mlaunch** will restart the same setup as before. This is useful if you need to tear down and bring up the same environment multiple times.
 
@@ -137,9 +137,12 @@ If this parameter is provided, sharding is enabled and **mlaunch** will create t
 > This command will create 3 shards, named `tic`, `tac` and `toe`. Each shard will consist of a replica set of (per default) 3 nodes. It will also create 
 > 1 config server and 1 mongos per default.
 
+<br>
+###### Config Servers
 `--config N` <br>
 This parameter determines, how many config servers are launched in a sharded environment. The default number is 1. The only valid options for `N` are 1 or 3.
 
+###### Mongos
 `--mongos N` <br>
 This parameter determines, how many `mongos` instances are launched in a sharded environment. The default number is 1. With this setting, the default can be changed to `N` mongos instances.
 
