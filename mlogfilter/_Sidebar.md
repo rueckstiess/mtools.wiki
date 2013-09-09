@@ -1,8 +1,8 @@
-**mlogfilter**
+<h3>mlogfilter</h3>
 
 **General Parameters** <br>
-[`--help`](./wiki/mlogfilter#help)
-[`--version`](./wiki/mlogfilter#version)
-[`--verbose`](./wiki/mlogfilter#verbosity)
+[`--help`](./wiki/mlogfilter#help) <br>
+[`--version`](./wiki/mlogfilter#version) <br>
+[`--verbose`](./wiki/mlogfilter#verbosity) <br>
 
 
