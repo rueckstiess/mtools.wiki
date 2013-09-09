@@ -14,6 +14,7 @@ This parameter will create a single stand-alone node. If `--sharded` is also spe
 >     mlaunch --single
 > 
 > This command would start a single mongod instance on port 27017.
+
 <br>
 ###### Replica Set 
 `--replicaset` <br>
@@ -24,6 +25,7 @@ This parameter will create a replica set rather than a single node. Other [repli
 >     mlaunch --replicaset
 > 
 > This command would start a replica set with (by default) 3 nodes on ports 27017, 27018, 27019.
+
 <br>
 ###### Restart
 `--restart`, `--restore` <br>
@@ -46,7 +48,7 @@ prints how each of the instances was launched.
 
 ###### Start Port 
 `--port PORT` <br>
-Uses [PORT] as the start port number for the first instance, and increases the number by one for each additional instance (mongod/mongos). By default, the start port value is MongoDB's standard port 27017. Use this parameter to start several setups in parallel on different port ranges. 
+Uses `PORT` as the start port number for the first instance, and increases the number by one for each additional instance (mongod/mongos). By default, the start port value is MongoDB's standard port 27017. Use this parameter to start several setups in parallel on different port ranges. 
 
 > ###### Example
 >     
@@ -61,7 +63,7 @@ This parameter enables authentication on your setup. It will both work with sing
 
 ###### Binary Path
 `--binarypath PATH` <br>
-Will set the path where **mlaunch** looks for the binaries of `mongod` and `mongos`. By default, the PATH environment variable is used to determine which binary is started. You can use this option to overwrite the default setting. This is useful for example if you compile your own source code and want mlaunch to use the compiled version.
+Will set the path where **mlaunch** looks for the binaries of `mongod` and `mongos` to the provided `PATH`. By default, the PATH environment variable is used to determine which binary is started. You can use this option to overwrite the default setting. This is useful for example if you compile your own source code and want mlaunch to use the compiled version.
 
 > ###### Example
 >     
