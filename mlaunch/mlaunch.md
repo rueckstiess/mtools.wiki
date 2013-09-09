@@ -1,5 +1,13 @@
 This tool lets you quickly spin up MongoDB environments on your local machine. It supports various configurations of stand-alone servers, replica sets and sharded clusters. In addition to all the listed parameters of **mlaunch** below, you can pass in any arbitrary options that a `mongos` or `mongod` binary would understand, and **mlaunch** will pass them on to the correct binary. 
 
+### Usage
+
+    mlaunch [-h] [--version] (--single | --replicaset | --restart)
+            [--nodes NUM] [--arbiter] [--name NAME] [--sharded S [S ...]]
+            [--config N] [--mongos N] [--dir DIR] [--verbose]
+            [--port PORT] [--authentication] [--binarypath PATH]
+
+
 ### Required Parameters
 
 **mlaunch** requires _exactly one_ of the following parameters to run: `--single`, `--replicaset` or `--restart`. They are mutually exclusive and one must be specified for each **mlaunch** execution.
