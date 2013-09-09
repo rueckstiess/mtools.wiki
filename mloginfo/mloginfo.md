@@ -70,7 +70,7 @@ This operation can take some time if the log file is big.
 >     mloginfo logfile.log --distinct
 >     
 > In addition to the default information, this command also outputs a list of distinct messages grouped by
-> message type, sorted by the number of matching lines.
+> message type, sorted by the number of matching lines, as shown below.
 > 
 >     DISTINCT
 >
@@ -92,14 +92,37 @@ If some lines can't be matched with the "log2code" matcher, the number of unmatc
 <br>
 ##### Connection Section
 
-`--connection` <br>
-
+`--connections` <br>
+The connections section returns general information about openend and closed connections in the log file, as well as statistics of opened and closed connections per unique IP address. 
 
 > ###### Example
 > 
 >
 >     mloginfo logfile.log --connections
 >     
-> In addition to the default information, this command also outputs information about opened and closed
-> connections in this log file. 
-> 
+> In addition to the default information, this command also outputs connection information as shown below.
+>
+>     CONNECTIONS
+>     
+>          total opened: 156765
+>          total closed: 155183
+>         no unique IPs: 4
+>     socket exceptions: 915
+>     
+>     192.168.0.15
+>         opened: 39758
+>         closed: 39356
+>     
+>     192.168.0.18
+>         opened: 39606
+>         closed: 39207
+>     
+>     192.168.0.21
+>         opened: 39176
+>         closed: 38779
+>     
+>     192.168.0.24
+>         opened: 38225
+>         closed: 37841
+
+
