@@ -2,6 +2,19 @@ A script to reduce the amount of information from MongoDB log files. **mlogfilte
 
 If several log files are provided, **mlogfilter** will merge them by timestamp and insert a marker at the beginning of each line, before applying any of the other filters.
 
+### Usage
+
+    mlogfilter [-h] [--version] logfile [logfile ...]
+               [--verbose] [--shorten [LENGTH]]
+               [--human] [--exclude] [--json]
+               [--timestamp-format {ctime-pre2.4, ctime, iso8601-utc, iso8601-local}]
+               [--markers MARKERS [MARKERS ...]] [--timezone [N [N ...]]]
+               [--namespace NS] [--operation OP] [--thread THREAD]
+               [--slow [SLOW]]  [--fast [FAST]] [--scan]
+               [--word [WORD [WORD ...]]]
+               [--from FROM [FROM ...]] [--to TO [TO ...]]
+
+
 ### Parameters
 
 **mlogfilter** has a number of parameters, some of them define [filters](./mlogfilter#filter-parameters) for individual lines, others change the behavior or output in [general](./mlogfilter#general-parameters). There are also some parameters specifically for [merging](./mlogfilter#merge-parameters) files together. All the parameters are described below.
