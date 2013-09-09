@@ -90,7 +90,7 @@ This operation can take some time if the log file is big.
 If some lines can't be matched with the "log2code" matcher, the number of unmatched lines is printed at the end. To show all the lines that couldn't be matched, run mloginfo with the additional `--verbose` command.
 
 <br>
-##### Connection Section
+##### Connections Section
 
 `--connections` <br>
 The connections section returns general information about openend and closed connections in the log file, as well as statistics of opened and closed connections per unique IP address. 
