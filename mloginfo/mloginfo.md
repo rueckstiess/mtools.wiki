@@ -116,20 +116,9 @@ The connections section returns general information about openend and closed con
 >         no unique IPs: 4
 >     socket exceptions: 915
 >     
->     192.168.0.15
->         opened: 39758
->         closed: 39356
->     
->     192.168.0.18
->         opened: 39606
->         closed: 39207
->     
->     192.168.0.21
->         opened: 39176
->         closed: 38779
->     
->     192.168.0.24
->         opened: 38225
->         closed: 37841
+>     192.168.0.15      opened: 39758      closed: 39356 
+>     192.168.0.17      opened: 39606      closed: 39207
+>     192.168.0.21      opened: 39176      closed: 38779 
+>     192.168.0.24      opened: 38225      closed: 37841
 
 
