@@ -1,27 +1,44 @@
-This page provides the required steps to change your mtools intallation into "development" mode.
+This page provides the required steps to switch your mtools installation into "development" mode. This will let you test beta and release candidate versions as well as your own feature implementations and bugfixes, while still providing a fallback to the stable `master` branch.
 
+### Steps to move from a pip installation to "develop" mode
 
-
-Instructions to switch to "development" mode (should only take 1 min)
-
-1. get rid of your pip installation of mtools
+1. Get rid of your pip installation of mtools
 
         sudo pip uninstall mtools
 
-2. clone the current mtools repo to your computer
+2. Clone the current mtools repo to your computer. This step will create a folder `mtools` under your current folder, so you may want to switch to an appropriate directory first (e.g. `~/code/`)
 
         git clone https://github.com/rueckstiess/mtools.git
 
-
-    This step will create a folder "mtools" under your current folder.
-    
-
-3. change into that mtools folder and check out the develop branch
+3. Change into that `mtools` folder and check out the develop branch
         
+        cd mtools
         git checkout develop
-
 
 4. Install scripts in "development" mode 
 
         sudo python setup.py develop
+
+5. Test if it worked by checking if the scripts can be found from any folder via tab-completion 
+        
+        mlogf<tab>
+
+    This should auto-complete to `mlogfilter`. Also confirm the current version:
+
+        mlogfilter --version
+
+
+### Switching between stable and develop branch
+
+You can always switch back to the current stable version, which is under the master branch. Change into the `mtools` directory and run 
+
+    git checkout master
+
+to switch to the stable master branch, and change back to the develop branch with 
+
+    git checkout develop
+
+You can always confirm your current version with the `--version` parameter on any of the tools.
+
+    mloginfo --version
 
