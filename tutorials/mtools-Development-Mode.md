@@ -1,4 +1,4 @@
-This page provides the required steps to switch your mtools installation into "development" mode. This will let you test beta and release candidate versions as well as your own feature implementations and bugfixes, while still providing a fallback to the stable `master` branch.
+This page provides the required steps to switch your mtools installation into "development" mode. This will let you test beta and release candidate versions as well as your own feature implementations and bugfixes, while still providing a fallback to the stable `master` branch. 
 
 ### Steps to move from a pip installation to "develop" mode
 
