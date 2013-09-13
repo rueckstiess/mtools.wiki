@@ -7,7 +7,7 @@
 The following tools are in the mtools collection:
 
 [mlogfilter](./wiki/mlogfilter) <br>
-slices log files by time, merges log files, filters slow queries, finds table scans, shortens log lines, filters by other atributes
+slices log files by time, merges log files, filters slow queries, finds table scans, shortens log lines, filters by other atributes, convert to JSON
 
 [mloginfo](./wiki/mloginfo) <br>
 returns info about log file, like start and end time, version, binary, special sections like restarts, connections, ...
