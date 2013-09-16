@@ -140,7 +140,30 @@ See [this plot](./mplotqueries#example-1) for another histogram plot example.
 #### Connection Churn Plot
 
 `--type connchurn` <br>
-A connection churn plot is a special plot that only considers lines about opening and closing connections. It will then create an opened (green bars) vs. closed (red bars) plot over time, and additionally show the number of currently open connections (black line, only for MongoDB log files > 2.0). 
+A connection churn plot is a special plot that only considers lines about opening and closing connections. It will then create an opened (green bars) vs. closed (red bars) plot over time, and additionally show the number of currently open connections (black line, only for MongoDB log files >= 2.2). 
+
+##### Available Groupings
+
+No groupings are supported by this type of plot.
+
+##### Additional Parameters
+
+###### Bucket Size
+
+`--bucketsize SIZE, -b SIZE (alias)`<br>
+
+As with histogram plots, this parameter sets the bucket size for an individual bucket (bar). The unit is measured in seconds and the default value is 60 seconds. This needs to be adjusted if the total time span of a log file is rather large. More than 1000 buckets are slow to render, and **mplotqueries** will output a warning to consider increasing the bucket size. 
+
+
+> ###### Example
+>     
+>     mplotqueries --type connchurn --bucketsize 600
+>
+> This command plots connection churn per 10 minutes (600 seconds) as a bi-directional histogram plot, as well as the total number of 
+> open connections at each time (black line).
+> ![Example plot: histogram inserts per hour](./mplotqueries/img/mplotqueries_histogram_inserts.png)
+
+See [this plot](./mplotqueries#example-1) for another histogram plot example.
 
 
 #### Replica Set State Plot
