@@ -52,8 +52,8 @@ The following values are possible for `GROUP` for most plots (some plots may not
 
 > ###### Example
 >     
->     mlogfilter mongod.log --operation update --namespace test.users
->       | mplotqueries --type histogram --group 'query: { _id: "([^"]*)" }'
+>     mlogfilter mongod.log --operation update --namespace test.users |
+>       mplotqueries --type histogram --group 'query: { _id: "([^"]*)" }'
 
 > This command combination creates a histogram plot on duration of all the update operations on the 
 > `test.users` collection and groups the updates based on the `_id` object id (extracted by the 
@@ -105,9 +105,10 @@ This parameter determines what value should be considered for the location on th
 > ![Example plot: scatter write lock](./mplotqueries/img/mplotqueries_scatter_w.png)
 
 
+<br>
 #### Histogram Plot
 
-Histogram plots don't consider a particular value in the log line (like for example scatter plots do), but rather bin the occurrence of log lines together in time buckets and present the result as a bar chart. The more occurences of a certain log line (per group) in a given time frame, the higher the bar for that bucket. The size of a bucket is 60 seconds by default, but can be configured to another value (`--bucketsize`, see below). Unless one wants to know the total number of log lines per time bucket (which is not very useful information), this command should always be preceeded with a filter, for example [mlogfilter](./mlogfilter) or grep.
+Histogram plots don't consider a particular value in the log line (like for example scatter plots do), but rather bin the occurrence of log lines together in time buckets and present the result as a bar chart. The more occurrences of a certain log line (per group) in a given time frame, the higher the bar for that bucket. The size of a bucket is 60 seconds by default, but can be configured to another value (`--bucketsize`, see below). Unless one wants to know the total number of log lines per time bucket (which is not very useful information), this command should always be preceeded with a filter, for example [`mlogfilter`](./mlogfilter) or [`grep`](http://unixhelp.ed.ac.uk/CGI/man-cgi?grep).
 
 
 ##### Available Groupings 
@@ -125,7 +126,8 @@ This parameter sets the bucket size for an individual bucket (bar). The unit is 
 
 > ###### Example
 >     
->     mlogfilter mongod.log --operation insert | mplotqueries --type histogram --bucketsize 3600
+>     mlogfilter mongod.log --operation insert | 
+>       mplotqueries --type histogram --bucketsize 3600
 >
 > This command plots the inserts per hour (3600 seconds) as a histogram plot. By default, the grouping is on `namespace`.
 > ![Example plot: histogram inserts per hour](./mplotqueries/img/mplotqueries_histogram_inserts.png)
