@@ -43,6 +43,7 @@ The following values are possible for `GROUP` for most plots (some plots may not
 >
 > This command creates a scatter plot on duration (by default) and colors the operations 
 > (queries, inserts, updates, deletes, commands, getmores) in individual colors.
+> ![Example plot: regex groups](./mplotqueries/img/mplotqueries_group_operation.png)
 
 <br>
 

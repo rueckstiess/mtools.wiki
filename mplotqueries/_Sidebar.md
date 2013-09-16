@@ -11,6 +11,7 @@
 [`operation`](./mplotqueries#operation) group by operations <br>
 [`thread`](./mplotqueries#thread) group by thread <br>
 [`log2code`](./mplotqueries#log2code) some plot types <br>
+[`--group-limit`](./mplotqueries#group-limit) limit number of groups <br>
 
 **Plot Types** <br>
 [Scatter Plot](./mplotqueries#scatter-plot) <br>
