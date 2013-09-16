@@ -42,7 +42,7 @@ The following values are possible for `GROUP` for most plots (some plots may not
 
 > ###### Example
 >     
->     mplotqueries logfile.log --group operation
+>     mplotqueries mongod.log --group operation
 >
 > This command creates a scatter plot on duration (by default) and colors the operations 
 > (queries, inserts, updates, deletes, commands, getmores) in individual colors.
@@ -52,7 +52,7 @@ The following values are possible for `GROUP` for most plots (some plots may not
 
 > ###### Example
 >     
->     mlogfilter logfile.log --operation update --namespace test.users
+>     mlogfilter mongod.log --operation update --namespace test.users
 >       | mplotqueries --type histogram --group 'query: { _id: "([^"]*)" }'
 
 > This command combination creates a histogram plot on duration of all the update operations on the 
@@ -70,7 +70,7 @@ This parameter will limit the number of groups to the top `N`, based on the numb
 
 > ###### Example
 >     
->     mplotqueries logfile.log --type range --group log2code --group-limit 10
+>     mplotqueries mongod.log --type range --group log2code --group-limit 10
 >
 > This command creates a range plot, grouped on `log2code`, but only displays the 10 most frequently 
 > occurring log messages as separate groups. All others are plotted as one additional group `others`.

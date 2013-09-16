@@ -57,9 +57,9 @@ The values that are extracted and stored as separate fields in the resulting JSO
 
 > ###### Example
 >     
->     mlogfilter logfile.log --slow --json | mongoimport -d test -c mycoll
+>     mlogfilter mongod.log --slow --json | mongoimport -d test -c mycoll
 > 
-> This command would apply the "slow" filter to `logfile.log` and output the information as JSON, which can 
+> This command would apply the "slow" filter to `mongod.log` and output the information as JSON, which can 
 > then be read my `mongoimport`. The data is stored in the database `test`, collection `mycoll`. Each log line
 > will be stored as a separate document. 
 
@@ -111,7 +111,7 @@ filter by namespace `NS`, where `NS` has to be of the form `<database>.<collecti
 
 > ######Example
 > 
->     mlogfilter logfile.log --namespace admin.\$cmd --slow 1000
+>     mlogfilter mongod.log --namespace admin.\$cmd --slow 1000
 > 
 > This will return all admin commands that have been slower than 1 second.
 
@@ -126,7 +126,7 @@ filter by thread name (marked in square brackets after the timestamp in each lin
 
 > ###### Example 
 >
->     mlogfilter logfile.log --thread conn1234
+>     mlogfilter mongod.log --thread conn1234
 >
 > This will return all lines that were issued from connection `conn1234`. Note that the initial line marking 
 > the opening of a connection (containing `connection accepted`) itself is not on the same thread but on 
@@ -147,7 +147,7 @@ Only lines that contain one or more of the provided words match this filter and 
 
 > ###### Example 
 > 
->     mlogfilter logfile.log --word assert warning error
+>     mlogfilter mongod.log --word assert warning error
 > 
 > The below line matches all lines that contain any of the words `assert`, `warning`, `error`:
 
@@ -196,7 +196,7 @@ if a weekday is provided without a date, the most recent day matching the weekda
 > ###### Example
 > Assuming the log file begins on `Tue Aug 13 00:00:00` and ends on `Fri Sep 9 15:31:10`
 >
->     mlogfilter logfile.log --from Wed 19:00
+>     mlogfilter mongod.log --from Wed 19:00
 > 
 > This example would return lines that are later than `Wed Sep 6 19:00`.
 
@@ -208,7 +208,7 @@ if only a month is specified, the day is assumed to be `1`.
 >
 > The following line matches everything from `Sep 1 00:00:00`:
 > 
->     mlogfilter logfile.log --from Sep
+>     mlogfilter mongod.log --from Sep
   
 
 **Now** <br>
@@ -217,7 +217,7 @@ if the keyword `now` is specified for, it uses the current date and time.
 > ###### Example
 > The following line matches everything from 5 minutes ago:
 >
->     mlogfilter logfile.log --from "now -5min"
+>     mlogfilter mongod.log --from "now -5min"
 
 
 **Today** <br>
@@ -226,7 +226,7 @@ if the keyword `today` is specified for `DATE`, it uses the current date and the
 > ###### Example
 > The following line matches everything from *today* at `00:00:00` to *today* at `02:00:00`:
 > 
->     mlogfilter logfile.log --from today --to +2hours
+>     mlogfilter mongod.log --from today --to +2hours
 
 
 **Start** <br>
@@ -235,7 +235,7 @@ if the keyword `start` is specified, it is replaced with the date and time of th
 > ###### Example
 > The following line matches all but the first day (24h) of the log file:
 > 
->     mlogfilter logfile.log --from start +1day
+>     mlogfilter mongod.log --from start +1day
 
 
 **End** <br>
@@ -244,7 +244,7 @@ if the keyword `end` is specified, it is replaced with the date and time of the 
 > ###### Example 
 > The following line returns the last 20 minutes of a log file (note the quotation marks):
 > 
->     mlogfilter logfile.log --from "end -20min"
+>     mlogfilter mongod.log --from "end -20min"
 
 
 **Time** <br>
@@ -253,7 +253,7 @@ if the keyword `end` is specified, it is replaced with the date and time of the 
 > ###### Example
 > The following line matches everything from today at `9:30`:
 > 
->     mlogfilter logfile.log --from today 9:30
+>     mlogfilter mongod.log --from today 9:30
 
 
 **Offset** <br>
@@ -262,7 +262,7 @@ if only an `OFFSET` is specified without `DATE` and/or `TIME`, then it depends i
 > ###### **Example**
 > The following line matches the hour before the last hour in the log file:
 > 
->     mlogfilter logfile.log --from "end -2h" --to +1h
+>     mlogfilter mongod.log --from "end -2h" --to +1h
 
 
 

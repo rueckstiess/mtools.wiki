@@ -29,7 +29,7 @@ By default, **mloginfo** will output general information about the log file, inc
 
 > ###### Example
 > 
->     mloginfo logfile.log
+>     mloginfo mongod.log
 >
 >     start of logfile: Jul 16 23:59:01
 >       end of logfile: Jul 19 18:36:54
@@ -51,7 +51,7 @@ The restarts section will go through the log file and find all server restarts. 
 
 > ###### Example
 >
->     mloginfo logfile.log --restarts
+>     mloginfo mongod.log --restarts
 >     
 > In addition to the default information, this command will also output the `RESTARTS` section:
 >
@@ -74,7 +74,7 @@ This operation can take some time if the log file is big.
 > ###### Example
 > 
 >
->     mloginfo logfile.log --distinct
+>     mloginfo mongod.log --distinct
 >     
 > In addition to the default information, this command also outputs a list of distinct messages grouped by
 > message type, sorted by the number of matching lines, as shown below.
@@ -105,7 +105,7 @@ The connections section returns general information about openend and closed con
 > ###### Example
 > 
 >
->     mloginfo logfile.log --connections
+>     mloginfo mongod.log --connections
 >     
 > In addition to the default information, this command also outputs connection information as shown below.
 >
