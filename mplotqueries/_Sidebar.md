@@ -11,6 +11,7 @@
 - `operation` group by operations <br>
 - `thread1` group by thread <br>
 - `log2code` by message type (some plots) <br>
+
 [`--group-limit`](./mplotqueries#group-limit) limit number of groups <br>
 
 **Plot Types** <br>
