@@ -5,13 +5,7 @@
 [`--version`](./mplotqueries#version) prints version <br>
 
 **Groupings** <br>
-[`--group`](./mplotqueries#group)
-- `namespace` default for single file <br>
-- `filename` default for multiple files <br>
-- `operation` group by operations <br>
-- `thread1` group by thread <br>
-- `log2code` by message type (some plots) <br>
-
+[`--group`](./mplotqueries#group-by) choose grouping <br>
 [`--group-limit`](./mplotqueries#group-limit) limit number of groups <br>
 
 **Plot Types** <br>

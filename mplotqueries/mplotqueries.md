@@ -26,6 +26,9 @@ shows the version number and exits.
 
 
 ### Groupings
+
+
+###### Group By
 `--group GROUP` <br>
 The group parameter specifies what the data should be grouped on. Grouping can have different meaning for the various plots below, but generally, groups are represented by color. A scatter plot would choose one color for each group. A histogram plot would also choose a color per group, but additionally stack the histogrammed groups on top of each other. Some plots don't support grouping at all. See the [plot types](./mplotqueries#plot-types) below for information about their grouping behavior.
 
@@ -43,7 +46,7 @@ The following values are possible for `GROUP` for most plots (some plots may not
 >
 > This command creates a scatter plot on duration (by default) and colors the operations 
 > (queries, inserts, updates, deletes, commands, getmores) in individual colors.
-> ![Example plot: regex groups](./mplotqueries/img/mplotqueries_group_operation.png)
+> ![Example plot: operation groups](./mplotqueries/img/mplotqueries_group_operation.png)
 
 <br>
 
@@ -59,7 +62,8 @@ The following values are possible for `GROUP` for most plots (some plots may not
 > used as group string.
 > ![Example plot: regex groups](./mplotqueries/img/mplotqueries_group_regex.png)
 
-### Group Limits
+<br>
+###### Group Limits
 `--group-limit N` <br>
 
 This parameter will limit the number of groups to the top `N`, based on the number of matching lines per group (descending). The remaining groups are then grouped together in a single bucket called `other`. This option is useful if the number of groups is very large, as repetitions in color (there are only 14 distinct colors) could otherwise make it hard to distinguish all the groups for some plot types.
@@ -70,6 +74,7 @@ This parameter will limit the number of groups to the top `N`, based on the numb
 >
 > This command creates a range plot, grouped on `log2code`, but only displays the 10 most frequently 
 > occurring log messages as separate groups. All others are plotted as one additional group `others`.
+> ![Example plot: group limits](./mplotqueries/img/mplotqueries_group_limit.png)
 
 
 ### Plot Types
