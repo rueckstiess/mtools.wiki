@@ -77,10 +77,30 @@ This parameter will limit the number of groups to the top `N`, based on the numb
 > ![Example plot: group limits](./mplotqueries/img/mplotqueries_group_limit.png)
 
 
+<br>
 ### Plot Types
 
 
 #### Scatter Plot
+
+A scatter plot prints a marker on a two-dimensional axis, where the x-axis represents date and time, and the y-axis represents a certain numeric value. The numeric value for the y-axis can be chosen with an additional parameter (`--yaxis`, see below). By default, scatter plots show the duration of operations (queries, updates, inserts, deletes, ...) on the y-axis.
+
+##### Additional Parameters
+
+###### Y-Axis Value
+
+--yaxis FIELD<br>
+
+This parameter determines what value should be considered for the location on the y-axis. By default, the y-axis plots `duration`. Other possibilities are `nscanned`, `nupdated`, `ninserted`, `ntoreturn`, `nreturned`, `numYields`, `r` (read lock), `w` (write lock).
+
+> ###### Example
+>     
+>     mplotqueries mongod.log --type scatter --yaxis w
+>
+> This command plots the time (x-axis) vs. the write lock values of all operations (y-axis). Only lines that have a write lock value present are considered for the plot. Note that the unit for read/write lock is in microseconds.
+
+> ![Example plot: scatter write lock](./mplotqueries/img/mplotqueries_scatter_w.png)
+
 
 #### Histogram Plot
 
