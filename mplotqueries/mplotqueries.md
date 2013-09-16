@@ -56,7 +56,7 @@ The following values are possible for `GROUP` for most plots (some plots may not
 > regular expression). If parentheses are present in the regular expression, then only the first matched
 > group is being used as the group string. If parentheses are not present, the full regex match is being
 > used as group string.
-> ![Example plot: regex groups](./img/mplotqueries_group_regex.png)
+> ![Example plot: regex groups](./mplotqueries/img/mplotqueries_group_regex.png)
 
 ### Group Limits
 `--group-limit N` <br>
