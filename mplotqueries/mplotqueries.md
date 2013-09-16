@@ -161,11 +161,12 @@ As with histogram plots, this parameter sets the bucket size for an individual b
 >
 > This command plots connection churn per 10 minutes (600 seconds) as a bi-directional histogram plot, as well as the total number of 
 > open connections at each time (black line).
-> ![Example plot: histogram inserts per hour](./mplotqueries/img/mplotqueries_histogram_inserts.png)
+> ![Example plot: histogram inserts per hour](./mplotqueries/img/mplotqueries_connchurn.png)
 
 See [this plot](./mplotqueries#example-1) for another histogram plot example.
 
 
+<br>
 #### Replica Set State Plot
 
 #### Scan Ratio Plot
