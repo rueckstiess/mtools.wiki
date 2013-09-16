@@ -83,6 +83,7 @@ This parameter will limit the number of groups to the top `N`, based on the numb
 
 #### Scatter Plot
 
+`--type scatter` (default) <br>
 A scatter plot prints a marker on a two-dimensional axis, where the x-axis represents date and time, and the y-axis represents a certain numeric value. The numeric value for the y-axis can be chosen with an additional parameter (`--yaxis`, see below). By default, scatter plots show the duration of operations (queries, updates, inserts, deletes, ...) on the y-axis.
 
 ##### Available Groupings 
@@ -108,6 +109,7 @@ This parameter determines what value should be considered for the location on th
 <br>
 #### Histogram Plot
 
+`--type histogram`<br>
 Histogram plots don't consider a particular value in the log line (like for example scatter plots do), but rather bin the occurrence of log lines together in time buckets and present the result as a bar chart. The more occurrences of a certain log line (per group) in a given time frame, the higher the bar for that bucket. The size of a bucket is 60 seconds by default, but can be configured to another value (`--bucketsize`, see below). Unless one wants to know the total number of log lines per time bucket (which is not very useful information), this command should always be preceeded with a filter, for example [`mlogfilter`](./mlogfilter) or [`grep`](http://unixhelp.ed.ac.uk/CGI/man-cgi?grep).
 
 
@@ -132,8 +134,14 @@ This parameter sets the bucket size for an individual bucket (bar). The unit is 
 > This command plots the inserts per hour (3600 seconds) as a histogram plot. By default, the grouping is on `namespace`.
 > ![Example plot: histogram inserts per hour](./mplotqueries/img/mplotqueries_histogram_inserts.png)
 
+See [this plot](./mplotqueries#example-1) for another histogram plot example.
 
+<br>
 #### Connection Churn Plot
+
+`--type connchurn` <br>
+A connection churn plot is a special plot that only considers lines about opening and closing connections. It will then create an opened (green bars) vs. closed (red bars) plot over time, and additionally show the number of currently open connections (black line, only for MongoDB log files > 2.0). 
+
 
 #### Replica Set State Plot
 
