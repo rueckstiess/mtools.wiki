@@ -35,7 +35,7 @@ The following values are possible for `GROUP` for most plots (some plots may not
 * `operation` (queries, inserts, updates, ...)
 * `thread`
 * `log2code`  (not supported by every plot type)
-
+* custom grouping with regular expressions (see [Python's regex syntax](http://docs.python.org/2/library/re.html#regular-expression-syntax))
 
 > ###### Example
 >     
@@ -45,6 +45,21 @@ The following values are possible for `GROUP` for most plots (some plots may not
 > in individual colors.
 
 <br>
+
+> ###### Example
+>     
+>     mlogfilter logfile.log --operation update --namespace test.users | mplotqueries --type histogram --group 'query: { _id: "([^"]*)" }'
+
+> This command combination creates a histogram plot on duration of all the update operations on the 
+> `test.users` collection and groups the updates based on the `_id` object id (extracted by the 
+> regular expression). If parentheses are present in the regular expression, then only the first matched
+> group is being used as the group string. If parentheses are not present, the full regex match is being
+> used as group string.
+
+
+### Group Limits
+`--group-limit N` <br>
+
 
 
 
