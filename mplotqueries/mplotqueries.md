@@ -85,11 +85,15 @@ This parameter will limit the number of groups to the top `N`, based on the numb
 
 A scatter plot prints a marker on a two-dimensional axis, where the x-axis represents date and time, and the y-axis represents a certain numeric value. The numeric value for the y-axis can be chosen with an additional parameter (`--yaxis`, see below). By default, scatter plots show the duration of operations (queries, updates, inserts, deletes, ...) on the y-axis.
 
+##### Available Groupings 
+
+Scatter plots use colors and additionally different marker shapes (circles, squares, diamonds, ...) to display different groups. The supported groupings for scatter plots are: `namespace`, `operation`, `thread`, `filename` (for multiple files), and regular expressions.
+
 ##### Additional Parameters
 
 ###### Y-Axis Value
 
---yaxis FIELD<br>
+`--yaxis FIELD`<br>
 
 This parameter determines what value should be considered for the location on the y-axis. By default, the y-axis plots `duration`. Other possibilities are `nscanned`, `nupdated`, `ninserted`, `ntoreturn`, `nreturned`, `numYields`, `r` (read lock), `w` (write lock).
 
@@ -98,11 +102,34 @@ This parameter determines what value should be considered for the location on th
 >     mplotqueries mongod.log --type scatter --yaxis w
 >
 > This command plots the time (x-axis) vs. the write lock values of all operations (y-axis). Only lines that have a write lock value present are considered for the plot. Note that the unit for read/write lock is in microseconds.
-
 > ![Example plot: scatter write lock](./mplotqueries/img/mplotqueries_scatter_w.png)
 
 
 #### Histogram Plot
+
+Histogram plots don't consider a particular value in the log line (like for example scatter plots do), but rather bin the occurrence of log lines together in time buckets and present the result as a bar chart. The more occurences of a certain log line (per group) in a given time frame, the higher the bar for that bucket. The size of a bucket is 60 seconds by default, but can be configured to another value (`--bucketsize`, see below). Unless one wants to know the total number of log lines per time bucket (which is not very useful information), this command should always be preceeded with a filter, for example [mlogfilter](./mlogfilter) or grep.
+
+
+##### Available Groupings 
+
+Histogram plots use colors to display different groups. Each group gets its own bar, the bars are stacked on top of each other to also give an indication of the total number of matched lines per bucket. The supported groupings for histogram plots are: `namespace`, `operation`, `thread`, `filename` (for multiple files), `log2code` and regular expressions.
+
+
+##### Additional Parameters
+
+###### Bucket Size
+
+`--bucketsize SIZE, -b SIZE (alias)`<br>
+
+This parameter sets the bucket size for an individual bucket (bar). The unit is measured in seconds and the default value is 60 seconds. This needs to be adjusted if the total time span of a log file is rather large. More than 1000 buckets are slow to render, and **mplotqueries** will output a warning to consider increasing the bucket size. 
+
+> ###### Example
+>     
+>     mlogfilter mongod.log --operation insert | mplotqueries --type histogram --bucketsize 3600
+>
+> This command plots the inserts per hour (3600 seconds) as a histogram plot. By default, the grouping is on `namespace`.
+> ![Example plot: histogram inserts per hour](./mplotqueries/img/mplotqueries_histogram_inserts.png)
+
 
 #### Connection Churn Plot
 
