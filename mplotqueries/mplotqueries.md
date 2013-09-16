@@ -40,15 +40,16 @@ The following values are possible for `GROUP` for most plots (some plots may not
 > ###### Example
 >     
 >     mplotqueries logfile.log --group operation
-
-> This command creates a scatter plot on duration (by default) and colors the operations (queries, inserts, updates, deletes, commands, getmores) 
-> in individual colors.
+>
+> This command creates a scatter plot on duration (by default) and colors the operations 
+> (queries, inserts, updates, deletes, commands, getmores) in individual colors.
 
 <br>
 
 > ###### Example
 >     
->     mlogfilter logfile.log --operation update --namespace test.users | mplotqueries --type histogram --group 'query: { _id: "([^"]*)" }'
+>     mlogfilter logfile.log --operation update --namespace test.users
+>       | mplotqueries --type histogram --group 'query: { _id: "([^"]*)" }'
 
 > This command combination creates a histogram plot on duration of all the update operations on the 
 > `test.users` collection and groups the updates based on the `_id` object id (extracted by the 
@@ -60,7 +61,14 @@ The following values are possible for `GROUP` for most plots (some plots may not
 ### Group Limits
 `--group-limit N` <br>
 
+This parameter will limit the number of groups to the top `N`, based on the number of matching lines per group (descending). The remaining groups are then grouped together in a single bucket called `other`. This option is useful if the number of groups is very large, as repetitions in color (there are only 14 distinct colors) could otherwise make it hard to distinguish all the groups for some plot types.
 
+> ###### Example
+>     
+>     mplotqueries logfile.log --type range --group log2code --group-limit 10
+>
+> This command creates a range plot, grouped on `log2code`, but only displays the 10 most frequently 
+> occurring log messages as separate groups. All others are plotted as one additional group `others`.
 
 
 ### Plot Types
