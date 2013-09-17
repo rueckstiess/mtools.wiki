@@ -6,7 +6,7 @@
 
 **Groupings** <br>
 [`--group`](./mplotqueries#group-by) choose grouping <br>
-[`--group-limit`](./mplotqueries#group-limit) limit number of groups <br>
+[`--group-limit`](./mplotqueries#group-limits) limit number of groups <br>
 
 **Plot Types** <br>
 [Scatter Plot](./mplotqueries#scatter-plot) <br>

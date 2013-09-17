@@ -60,6 +60,8 @@ The following values are possible for `GROUP` for most plots (some plots may not
 > regular expression). If parentheses are present in the regular expression, then only the first matched
 > group is being used as the group string. If parentheses are not present, the full regex match is being
 > used as group string.
+>
+> If the number of groups is large, like in this example, it can be reduced with the [`--group-limit`](./mplotqueries#group-limits) option below.
 > ![Example plot: regex groups](./mplotqueries/img/mplotqueries_group_regex.png)
 
 <br>
@@ -104,6 +106,9 @@ This parameter determines what value should be considered for the location on th
 >
 > This command plots the time (x-axis) vs. the write lock values of all operations (y-axis). Only lines that have a write lock value present are considered for the plot. Note that the unit for read/write lock is in microseconds.
 > ![Example plot: scatter write lock](./mplotqueries/img/mplotqueries_scatter_w.png)
+
+<br>
+#### Scan Ratio Plot
 
 
 <br>
@@ -167,16 +172,23 @@ See [this plot](./mplotqueries#example-1) for another histogram plot example.
 
 
 <br>
-#### Replica Set State Plot
-
-#### Scan Ratio Plot
-
-#### Event Plot
-
 #### Range Plot
 
 
 
+<br>
+#### Event Plot
+
+
+<br>
+#### Replica Set State Plot
+
+
+
+
+
+
+<br>
 ### Overlays
 
 `--overlay add` <br>
