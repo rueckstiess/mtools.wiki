@@ -24,6 +24,10 @@ shows the help text and exits.
 `--version` <br>
 shows the version number and exits.
 
+###### Logarithmic Scale
+`--logscale` <br>
+This option enables the logarithmic scale for plots where this makes sense. It can also be enabled with the 'l' shortcut once a plot is rendered. Switching an already rendered plot may take a few seconds before the new scale is shown.
+
 
 ### Groupings
 
@@ -118,6 +122,8 @@ The scan ratio plot is a special type of scatter plot. Instead of plotting a sin
 >     mplotqueries mongod.log --type nscanned/n
 >
 
+
+
 <br>
 #### Histogram Plot
 
@@ -169,18 +175,59 @@ As with histogram plots, this parameter sets the bucket size for an individual b
 
 > ###### Example
 >     
->     mplotqueries --type connchurn --bucketsize 600
+>     mplotqueries mongod.log --type connchurn --bucketsize 600
 >
 > This command plots connection churn per 10 minutes (600 seconds) as a bi-directional histogram plot, as well as the total number of 
 > open connections at each time (black line).
-> ![Example plot: histogram inserts per hour](./mplotqueries/img/mplotqueries_connchurn.png)
-
-See [this plot](./mplotqueries#example-1) for another histogram plot example.
+> ![Example plot: connection churn](./mplotqueries/img/mplotqueries_connchurn.png)
 
 
 <br>
 #### Range Plot
 
+`--type range` <br>
+
+Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+
+##### Available Groupings
+
+Range plots use colors to display different groups. Each group gets its own horizontal bar(s). The supported groupings for range plots are: `namespace`, `operation`, `thread`, `filename` (for multiple files), `log2code` and regular expressions.
+
+
+##### Additional Parameters
+
+###### Gap Threshold
+
+`--gap LEN`<br>
+
+Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. 
+
+> ###### Example
+>     
+>     mplotqueries mongod.log --type range --group operation --gap 600
+>
+> This plot shows ranges of contiguous blocks of updates where the gap threshold is 600 seconds (only gaps between two operations 
+> that are larger than 10 minutes are displayed as separate bars).
+> ![Example plot: range plot on operations](./mplotqueries/img/mplotqueries_range.png)
+
+<br>
+
+> ###### Example
+>     
+>     mplotqueries primary.log seconary1.log secondary2.log --type range
+>
+> This plot shows for multiple files when they start and finish. By default, the grouping for multiple files is on `filename`, 
+> and as there is no gap threshold given, the bars range from the first two the last log line per file. This is useful to find 
+> out if and where several log files have an overlap.
+> ![Example plot: range plot on operations](./mplotqueries/img/mplotqueries_range_multiple.png)
 
 
 <br>
