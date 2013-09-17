@@ -4,6 +4,7 @@
 [`--help`](./mplotqueries#help) prints help <br>
 [`--version`](./mplotqueries#version) prints version <br>
 [`--logscale`](./mplotqueries#logarithmic-scale) enables log scale <br>
+[`--title`](./mplotqueries#title) change title <br>
 
 **Groupings** <br>
 [`--group`](./mplotqueries#group-by) choose grouping <br>

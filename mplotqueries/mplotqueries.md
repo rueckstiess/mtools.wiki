@@ -26,7 +26,14 @@ shows the version number and exits.
 
 ###### Logarithmic Scale
 `--logscale` <br>
-This option enables the logarithmic scale for plots where this makes sense. It can also be enabled with the 'l' shortcut once a plot is rendered. Switching an already rendered plot may take a few seconds before the new scale is shown.
+This option enables the logarithmic scale for plots where this makes sense. This is very useful if the plot contains outliers that squash all other data points to the bottom of the graph (see below comparison on the same data between log scale disabled and enabled). It can also be enabled with the 'l' shortcut once a plot is rendered. Switching an already rendered plot may take a few seconds before the new scale is shown.
+
+![Example plot: log scale compared](./mplotqueries/img/mplotqueries_logscale.png)
+
+
+###### Custom Title 
+`--title` <br>
+This option lets you overwrite the default title (the file name(s)) with a custom title. If the title contains spaces, the full title needs to be quoted in strings.
 
 
 ### Groupings
