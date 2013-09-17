@@ -26,14 +26,14 @@ shows the version number and exits.
 
 ###### Logarithmic Scale
 `--logscale` <br>
-This option enables the logarithmic scale for plots where this makes sense. This is very useful if the plot contains outliers that squash all other data points to the bottom of the graph (see below comparison on the same data between log scale disabled and enabled). It can also be enabled with the 'l' shortcut once a plot is rendered. Switching an already rendered plot may take a few seconds before the new scale is shown.
+This option enables the logarithmic scale for plots where this makes sense. This is very useful if the plot contains outliers that squash all other data points to the bottom of the graph (see below comparison on the same data between log scale disabled and enabled). It can also be enabled with the `l` (lowercase `L`) shortcut once a plot is rendered. Switching scale on an already rendered plot may take a few seconds before the new scale is shown.
 
 ![Example plot: log scale compared](./mplotqueries/img/mplotqueries_logscale.png)
 
-
+<br>
 ###### Custom Title 
 `--title` <br>
-This option lets you overwrite the default title (the file name(s)) with a custom title. If the title contains spaces, the full title needs to be quoted in strings.
+This option lets you overwrite the default title (the file name(s)) with a custom title. If the title contains spaces, the full title needs to be quoted in strings. The title of a plot is shown above the graph. A file read in from `stdin` does not use a title.
 
 
 ### Groupings
@@ -236,9 +236,27 @@ If a gap threshold is provided, then the horizontal bars are interrupted when tw
 <br>
 #### Replica Set State Plot
 
+`--type rsstate` <br>
+
+Replica set state plots are specialized event plots, that only consider lines about replica set state changes in a log file. They will display all changes of all replica set members (not just the node itself) with colored vertical lines, indicating different states. The most common states are `PRIMARY`, `SECONDARY`, `ARBITER`, `STARTUP2`, `DOWN` and `RECOVERING`, but other state changes are also displayed if found. This plot type helps to quickly determine any state changes at a given time. It is also useful to [overlay](./mplotqueries#overlays) this plot with a different plot, for example a scatter plot.
 
 
+##### Available Groupings
 
+No groupings are supported by this type of plot.
+
+
+##### Additional Parameters
+
+No additional parameters are supported by this type of plot.
+
+
+> ###### Example
+>     
+>     mplotqueries mongod.log --type rsstate
+>
+> This plot shows the state changes of all replica set members found in the log file.
+> ![Example plot: rsstate](./mplotqueries/img/mplotqueries_rsstate.png)
 
 
 <br>
