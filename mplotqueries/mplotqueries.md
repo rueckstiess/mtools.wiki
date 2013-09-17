@@ -110,6 +110,13 @@ This parameter determines what value should be considered for the location on th
 <br>
 #### Scan Ratio Plot
 
+`--type nscanned/n` <br>
+The scan ratio plot is a special type of scatter plot. Instead of plotting a single field as the standard scatter plot, it will calculate the ratio between the nscanned value and the nreturned value, and uses that result as the value for the y-axis. This plot is very useful to quickly find inefficient queries.
+
+> ###### Example
+>     
+>     mplotqueries mongod.log --type nscanned/n
+>
 
 <br>
 #### Histogram Plot
