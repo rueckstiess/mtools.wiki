@@ -187,36 +187,11 @@ As with histogram plots, this parameter sets the bucket size for an individual b
 
 `--type range` <br>
 
-Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Range plots are good in displaying when certain events occurred and how long they lasted. For example, you can grep for a certain error message and use the range plot to see when these errors mostly occurred. For each group, a range plot shows one or several (if the `--gap` option is used) horizontal bars, that go from beginning to end of a certain event. If no `--gap` value is provided, the default is to not have any gaps at all, and the bar goes from the time of the first to the time of the last line of that group. If `--gap` is used, then the bar is interrupted whenever two consecutive log lines are further apart than the gap threshold.  
 
 ##### Available Groupings
 
 Range plots use colors to display different groups. Each group gets its own horizontal bar(s). The supported groupings for range plots are: `namespace`, `operation`, `thread`, `filename` (for multiple files), `log2code` and regular expressions.
-
-
-##### Additional Parameters
-
-###### Gap Threshold
-
-`--gap LEN`<br>
-
-Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
-tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
-quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
-consequat. 
-
-> ###### Example
->     
->     mplotqueries mongod.log --type range --group operation --gap 600
->
-> This plot shows ranges of contiguous blocks of updates where the gap threshold is 600 seconds (only gaps between two operations 
-> that are larger than 10 minutes are displayed as separate bars).
-> ![Example plot: range plot on operations](./mplotqueries/img/mplotqueries_range.png)
 
 <br>
 
@@ -228,6 +203,23 @@ consequat.
 > and as there is no gap threshold given, the bars range from the first two the last log line per file. This is useful to find 
 > out if and where several log files have an overlap.
 > ![Example plot: range plot on operations](./mplotqueries/img/mplotqueries_range_multiple.png)
+
+
+##### Additional Parameters
+
+###### Gap Threshold
+
+`--gap LEN`<br>
+
+If a gap threshold is provided, then the horizontal bars are interrupted when two consecutive events of the same group are further apart than `LEN` seconds.
+
+> ###### Example
+>     
+>     mplotqueries mongod.log --type range --group operation --gap 600
+>
+> This plot shows ranges of contiguous blocks of updates where the gap threshold is 600 seconds (only gaps between two operations 
+> that are larger than 10 minutes are displayed as separate bars).
+> ![Example plot: range plot on operations](./mplotqueries/img/mplotqueries_range.png)
 
 
 <br>
