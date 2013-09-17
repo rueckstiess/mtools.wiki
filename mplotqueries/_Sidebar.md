@@ -12,12 +12,12 @@
 
 **Plot Types** <br>
 [Scatter Plot](./mplotqueries#scatter-plot) <br>
+[Scan Ratio Plot](./mplotqueries#scan-ratio-plot) <br>
 [Histogram Plot](./mplotqueries#histogram-plot) <br>
 [Connection Churn Plot](./mplotqueries#connection-churn-plot) <br>
-[Replica Set State Plot](./mplotqueries#replica-set-state-plot) <br>
-[Scan Ratio Plot](./mplotqueries#scan-ratio-plot) <br>
-[Event Plot](./mplotqueries#event-plot) <br>
 [Range Plot](./mplotqueries#range-plot) <br>
+[Event Plot](./mplotqueries#event-plot) <br>
+[Replica Set State Plot](./mplotqueries#replica-set-state-plot) <br>
 
 **Overlays** <br>
 [`--overlay add`](./mplotqueries#add-overlay) <br>
