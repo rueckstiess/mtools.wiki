@@ -247,7 +247,7 @@ Event plots show the occurrence of certain events in a log file. They make sense
 
 ##### Available Groupings
 
-No groupings are supported by this type of plot.
+Event plots use colors and to display different groups. The supported groupings for event plots are: `namespace`, `operation`, `thread`, `filename` (for multiple files), and regular expressions.
 
 
 ##### Additional Parameters
@@ -273,7 +273,7 @@ Replica set state plots are specialized event plots, that only consider lines ab
 
 ##### Available Groupings
 
-Event plots use colors and to display different groups. The supported groupings for event plots are: `namespace`, `operation`, `thread`, `filename` (for multiple files), and regular expressions.
+No groupings are supported by this type of plot.
 
 
 ##### Additional Parameters
