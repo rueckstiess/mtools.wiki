@@ -9,7 +9,7 @@
                  [--overlay [ {add,list,reset} ]]
                  [additional plot type parameters]
 
-**mplotqueries** can also be used with shell pipe syntax:
+**mplotqueries** can also be used with shell pipe syntax, for example:
 
     mlogfilter logfile [parameters] | mplotqueries --type histogram
 
@@ -232,13 +232,17 @@ If a gap threshold is provided, then the horizontal bars are interrupted when tw
 <br>
 #### Event Plot
 
+`--type event` <br>
 
-<br>
-#### Replica Set State Plot
+Event plots show the occurrence of certain events in a log file. They make sense mostly in combination with a preceeding filter, either `mlogfilter` or a `grep`. For each matching event, a vertical line will be plotted at the time the event occurred. If the number of events is very large, you may want to consider using a range plot instead.
 
-`--type rsstate` <br>
 
-Replica set state plots are specialized event plots, that only consider lines about replica set state changes in a log file. They will display all changes of all replica set members (not just the node itself) with colored vertical lines, indicating different states. The most common states are `PRIMARY`, `SECONDARY`, `ARBITER`, `STARTUP2`, `DOWN` and `RECOVERING`, but other state changes are also displayed if found. This plot type helps to quickly determine any state changes at a given time. It is also useful to [overlay](./mplotqueries#overlays) this plot with a different plot, for example a scatter plot.
+> ###### Example
+>     
+>     grep "getlasterror" mongod.log | mplotqueries --type event
+>
+> This plot shows the occurrences of all "getlasterror" events in the log file.
+> ![Example plot: rsstate](./mplotqueries/img/mplotqueries_event.png)
 
 
 ##### Available Groupings
@@ -251,12 +255,30 @@ No groupings are supported by this type of plot.
 No additional parameters are supported by this type of plot.
 
 
+<br>
+#### Replica Set State Plot
+
+`--type rsstate` <br>
+
+Replica set state plots are specialized event plots, that only consider lines about replica set state changes in a log file. They will display all changes of all replica set members (not just the node itself) with colored vertical lines, indicating different states. The most common states are `PRIMARY`, `SECONDARY`, `ARBITER`, `STARTUP2`, `DOWN` and `RECOVERING`, but other state changes are also displayed if found. This plot type helps to quickly determine any state changes at a given time. It is also useful to [overlay](./mplotqueries#overlays) this plot with a different plot, for example a scatter plot.
+
+
 > ###### Example
 >     
 >     mplotqueries mongod.log --type rsstate
 >
 > This plot shows the state changes of all replica set members found in the log file.
 > ![Example plot: rsstate](./mplotqueries/img/mplotqueries_rsstate.png)
+
+
+##### Available Groupings
+
+Event plots use colors and to display different groups. The supported groupings for event plots are: `namespace`, `operation`, `thread`, `filename` (for multiple files), and regular expressions.
+
+
+##### Additional Parameters
+
+No additional parameters are supported by this type of plot.
 
 
 <br>
