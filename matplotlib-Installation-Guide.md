@@ -27,7 +27,7 @@ Run the following commands on your terminal shell:
         sudo ln -s /usr/X11/lib/libfreetype.dylib /usr/local/lib/libfreetype.dylib
         sudo ln -s /usr/X11/lib/libpng.dylib /usr/local/lib/libpng.dylib
 
-    This will link the necessary files to where matplotlib expects them to be.
+This will link the necessary files to where matplotlib expects them to be.
 
 #### 4. Install pip (with easy_install)
 This step is only required if pip is not installed yet.
