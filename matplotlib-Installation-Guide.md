@@ -1,4 +1,4 @@
-[mplotqueries](./wiki/mplotqueries) depends on the Python plotting library [matplotlib](http://matplotlib.org).
+[mplotqueries](./mplotqueries) depends on the Python plotting library [matplotlib](http://matplotlib.org).
 
 ## Ubuntu 
 On Ubuntu, matplotlib can be installed via apt-get:
