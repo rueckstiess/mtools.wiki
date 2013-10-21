@@ -6,13 +6,13 @@ This page provides the required steps to switch your mtools installation into "d
 
         sudo pip uninstall mtools
 
-2. Clone the current mtools repo to your computer. This step will create a folder `mtools` under your current folder, so you may want to switch to an appropriate directory first (e.g. `~/code/`)
+2. Clone the current mtools github repo to your computer. This step will create a folder `mtools` under your current folder, so you may want to switch to an appropriate directory first (e.g. `~/code/`)
 
         git clone https://github.com/rueckstiess/mtools.git
 
-    If you have forked mtools to your own repository, just replace `rueckstiess` with your own github username.
+    If you have forked mtools to your own account, just replace `rueckstiess` with your own github username.
 
-3. Change into that `mtools` folder and check out the release candidate branch (in this example `v1.1rc0`)
+3. Change into that `mtools` folder and check out the desired release candidate branch (in this example `v1.1rc0`)
         
         cd mtools
         git checkout v1.1rc0
