@@ -10,6 +10,8 @@ This page provides the required steps to switch your mtools installation into "d
 
         git clone https://github.com/rueckstiess/mtools.git
 
+If you have forked mtools to your own repository, just replace `rueckstiess` with your own github username.
+
 3. Change into that `mtools` folder and check out the release candidate branch (in this example `v1.1rc0`)
         
         cd mtools
