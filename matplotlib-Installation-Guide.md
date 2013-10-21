@@ -1,12 +1,13 @@
 [mplotqueries](./mplotqueries) depends on the Python plotting library [matplotlib](http://matplotlib.org).
 
-## Ubuntu 
-On Ubuntu, matplotlib can be installed via apt-get:
+## Debian/Ubuntu 
+On Debian/Ubuntu Linux, matplotlib can be installed via apt-get:
 
     sudo apt-get install python-matplotlib
 
+
 ## Mac OS X
-On Mac OS X, it can be a little tricky to install. This guide shows how matplotlib can be installed for Lion and Mountain Lion, following [these instructions](http://practicalcomputing.org/node/69).
+On Mac OS X, it can be a little tricky to install matplotlib. This guide shows how matplotlib can be installed for Lion and Mountain Lion, following [these instructions](http://practicalcomputing.org/node/69).
 
 #### 1. Install Apple's Command Line Tools
 Install the Apple Command Line Tools, for example from [here](https://developer.apple.com/downloads/index.action). A (free) developer account may be required to access the file.
@@ -45,4 +46,9 @@ To confirm that everything worked, run `python` and check that `import matplotli
 
 ## Windows
 
-unknown. If you have successfully installed matplotlib on Windows, please let me know the necessary steps.
+On Windows platforms, it is probably easiest to go with a pre-packaged solution, like the [Enthought Canopy Python distribution](https://www.enthought.com/products/canopy/), which comes with matplotlib inclusive. 
+
+
+## From Source
+
+For further information on how to install matplotlib, for example from source, see [http://matplotlib.org/users/installing.html](http://matplotlib.org/users/installing.html).
