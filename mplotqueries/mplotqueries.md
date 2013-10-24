@@ -306,7 +306,7 @@ To create an overlay, run **mplotqueries** as you would normally, with all the c
 > 
 >     Created overlay: 18124963
 >
-> This will add an overlay plot. The plot is not shown but saved on disk instead.
+> This will add an overlay plot. The plot is not shown but saved on disk instead, and rendered with the next call without `--overlay`.
 
 
 #### List Existing Overlays
@@ -314,6 +314,9 @@ To create an overlay, run **mplotqueries** as you would normally, with all the c
 `--overlay list` <br>
 
 To see if overlays are currently existing, you can use this command. A list of existing overlay identifiers will be returned. Currently, the indentifiers are not all that useful by themselves, but the command will show you how many different overlays exist.
+
+
+#### Remove Overlays
 
 `--overlay reset` <br>
 

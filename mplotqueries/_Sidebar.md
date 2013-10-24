@@ -20,6 +20,6 @@
 [Replica Set State Plot](./mplotqueries#replica-set-state-plot) <br>
 
 **Overlays** <br>
-[`--overlay add`](./mplotqueries#add-overlay) <br>
-[`--overlay list`](./mplotqueries#list-overlay) <br>
-[`--overlay reset`](./mplotqueries#reset-overlays) <br>
+[`--overlay add`](./mplotqueries#creating-overlays) <br>
+[`--overlay list`](./mplotqueries#list-existing-overlays) <br>
+[`--overlay reset`](./mplotqueries#remove-overlays) <br>
