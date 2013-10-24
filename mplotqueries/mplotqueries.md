@@ -284,8 +284,39 @@ No additional parameters are supported by this type of plot.
 <br>
 ### Overlays
 
-`--overlay add` <br>
+The overlay mechanism allows you to overlay several plot types in one graphic. This is useful to see correlations, match information from different plot types and create graphs that show events from different angles.
+
+Each of the plot types can in theory be used as an overlay, however some of them make more sense then others.
+
+Overlays are created just as normal plots, except they are stored on disk and do not render immediately. The first call to **mplotqueries** that does not add another overlay then will load all existing overlays added previously and render them on top of each other, matching the time axis.
+
+Overlays are stored globally and are persistent, independent of your current working directory. Therefore, if you no longer need to store added overlays, make sure that you remove them again or they will be added to your next call of **mplotqueries**.
+
+Plot types that are often used for overlays are: event, range, rsstate, and scatter. 
+
+#### Creating Overlays
+
+`--overlay [add]` <br>
+
+To create an overlay, run **mplotqueries** as you would normally, with all the command line arguments. In addition, specify the `--overlay add` argument. As `add` is the default for overlays, it can be omitted.
+
+> ###### Example
+>     
+>     mplotqueries mongod.log --type scatter --overlay
+> 
+>     Created overlay: 18124963
+>
+> This will add an overlay plot. The plot is not shown but saved on disk instead.
+
+
+#### List Existing Overlays
 
 `--overlay list` <br>
 
+To see if overlays are currently existing, you can use this command. A list of existing overlay identifiers will be returned. Currently, the indentifiers are not all that useful by themselves, but the command will show you how many different overlays exist.
+
 `--overlay reset` <br>
+
+To remove all overlays, you can use this command. It will delete all existing overlays, and the next (or current, if a log file is specified as well) call to **mplotqueries** will not show additional overlays anymore.
+
+
