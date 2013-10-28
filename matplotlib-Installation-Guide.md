@@ -10,9 +10,24 @@ On Debian/Ubuntu Linux, matplotlib can be installed via apt-get:
 On Mac OS X, it can be a little tricky to install matplotlib. This guide shows how matplotlib can be installed for Lion and Mountain Lion, following [these instructions](http://practicalcomputing.org/node/69).
 
 #### 1. Install Apple's Command Line Tools
+
+###### On Mac OS X Lion / Mountain Lion
 Install the Apple Command Line Tools for XCode, for example from [here](https://developer.apple.com/downloads/index.action). A (free) developer account may be required to access the file.
 
+###### On Mac OS X Mavericks
+
+Open a Terminal window and type:
+
+    xcode-select --install
+
+Then follow the instructions to install the command line tools.
+
 #### 2. Install XQuarz / X11
+
+###### On Lion
+You can skip this step on Mac OS X Lion.
+
+###### On Mountain Lion / Mavericks
 Download the installer for [XQuarz](http://xquartz.macosforge.org/landing/) to get X11 and the necessary libraries. This is only required for Mountain Lion, because Lion ships with X11. 
 
 #### 3. Link Libraries
