@@ -28,7 +28,7 @@ Then follow the instructions to install the command line tools.
 You can skip this step on Mac OS X Lion.
 
 ###### On Mountain Lion / Mavericks
-Download the installer for [XQuarz](http://xquartz.macosforge.org/landing/) to get X11 and the necessary libraries. This is only required for Mountain Lion, because Lion ships with X11. 
+Download the installer for [XQuarz](http://xquartz.macosforge.org/landing/) to get X11 and the necessary libraries. This is only required for Mountain Lion or later versions of OS X, because Lion ships with X11. 
 
 #### 3. Link Libraries
 Run the following commands on your terminal shell:
