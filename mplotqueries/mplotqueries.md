@@ -49,6 +49,7 @@ The following values are possible for `GROUP` for most plots (some plots may not
 * `operation` (queries, inserts, updates, ...)
 * `thread`
 * `log2code`  (not supported by every plot type)
+* `pattern` (query pattern, e.g. `{foo: 1, bar: 1}`, no sub-documents)
 * custom grouping with regular expressions (see [Python's regex syntax](http://docs.python.org/2/library/re.html#regular-expression-syntax))
 
 > ###### Example
