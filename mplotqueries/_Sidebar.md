@@ -5,6 +5,8 @@
 [`--version`](./mplotqueries#version) prints version <br>
 [`--logscale`](./mplotqueries#logarithmic-scale) enables log scale <br>
 [`--title`](./mplotqueries#custom-title) change title <br>
+[`--optime-start`](./mplotqueries#operation-start-time) plot ops when they started <br>
+
 
 **Groupings** <br>
 [`--group`](./mplotqueries#group-by) choose grouping <br>
@@ -13,6 +15,7 @@
 **Plot Types** <br>
 [Scatter Plot](./mplotqueries#scatter-plot) <br>
 [Scan Ratio Plot](./mplotqueries#scan-ratio-plot) <br>
+[Duration Line Plot](./mplotqueries#duration-line-plot) <br>
 [Histogram Plot](./mplotqueries#histogram-plot) <br>
 [Connection Churn Plot](./mplotqueries#connection-churn-plot) <br>
 [Range Plot](./mplotqueries#range-plot) <br>

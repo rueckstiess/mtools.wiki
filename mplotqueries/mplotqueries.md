@@ -36,6 +36,13 @@ This option enables the logarithmic scale for plots where this makes sense. This
 This option lets you overwrite the default title (the file name(s)) with a custom title. If the title contains spaces, the full title needs to be quoted in strings. The title of a plot is shown above the graph. A file read in from `stdin` does not use a title.
 
 
+<br>
+###### Operation Start Time
+`--optime-start` <br>
+Events are written to the log file when they finish, and by default, mplotqueries plots the operation on the x-axis at that point in time. Sometimes, it can be useful to see when operations started instead. For operations that have a duration (queries, updates, etc.) mplotqueries can subtract the duration and plot the operation when it started instead. Turn this feature on with the `--optime-start` flag. 
+
+
+
 ### Groupings
 
 
@@ -130,6 +137,20 @@ The scan ratio plot is a special type of scatter plot. Instead of plotting a sin
 >     mplotqueries mongod.log --type nscanned/n
 >
 
+
+<br>
+#### Duration Line Plot
+
+`--type durline` <br>
+The Duration Line plot shows operations that have a duration (like queries, updates, inserts, commands, etc). It draws a diagnonal line from when the operation started (touching the x-axis) to when the operation stopped. This plot is especially useful to see when operations started and what impact they had on other queries during that time. It has the nice side-effect that all operations that started at the same time lie on the same diagonal line. Duration Line plots also make good plots to overlay with others. 
+
+> ###### Example
+>     
+>       grep "oplog.rs" mongod.log | mplotqueries --type durline --overlay
+>       mplotqueries mongod.log --group operation
+>
+> This command plots long-running oplog.rs operations as duration lines, and overlays them with a scatter plot of all operations.
+> ![Example plot: duration line plot](./mplotqueries/img/mplotqueries_durline.png)
 
 
 <br>
