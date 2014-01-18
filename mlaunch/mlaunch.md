@@ -32,12 +32,12 @@ where `<command>` is one of the following choices:
 
 * `init`: creates an initial environment and starts all nodes
 * `stop`: stops some or all nodes in the current environment
-* `start`: starts some or all nodes in the current environment 
-* `list`: shows and overview of the current environment and each node's status (down/running)
+* `start`: starts some or all nodes in the current environment
+* `list`: shows a list of the current environment
 
- For a given environment (specified by its data directory with the `--dir` argument, the default is `./data`), the `init` command only needs to be called once. `mlaunch` stores the configuration in a config file within the data directory, called `.mlaunch_startup`. With this file, mlaunch remembers the configuration and can `start` and `stop` nodes when required. 
+For a given environment (specified by its data directory with the `--dir` argument, the default is `./data`), the `init` command only needs to be called once. `mlaunch` stores the configuration in a config file within the data directory, called `.mlaunch_startup`. With this file, mlaunch remembers the configuration and can `start` and `stop` nodes when required. 
 
- Each command and its parameters is explained below.
+Each command and its parameters is explained below.
 
 
 ### `init` command
