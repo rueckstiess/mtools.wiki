@@ -28,7 +28,7 @@
 [`--binarypath`](./mlaunch#binary-path) specify path for binaries <br>
 
 
-[**`stop` Command**](./mlaunch#stop-command) <br>
-[**`start` Command**](./mlaunch#start-command) <br>
-[**`list` Command**](./mlaunch#list-command) <br>
+[**`stop` Command**](./mlaunch#stop-command) <br><br>
+[**`start` Command**](./mlaunch#start-command) <br><br>
+[**`list` Command**](./mlaunch#list-command) <br><br>
 
