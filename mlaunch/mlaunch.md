@@ -1,16 +1,62 @@
-This tool lets you quickly spin up MongoDB environments on your local machine. It supports various configurations of stand-alone servers, replica sets and sharded clusters. In addition to all the listed parameters of **mlaunch** below, you can pass in any arbitrary options that a `mongos` or `mongod` binary would understand, and **mlaunch** will pass them on to the correct binary. 
-
-### Usage
-
-    mlaunch [-h] [--version] (--single | --replicaset | --restart)
-            [--verbose] [--dir DIR] [--port PORT] [--authentication] [--binarypath PATH]
-            [--nodes NUM] [--arbiter] [--name NAME] 
-            [--sharded S [S ...]] [--config N] [--mongos N]  
+This tool lets you quickly spin up and monitor MongoDB environments on your local machine. It supports various configurations of stand-alone servers, replica sets and sharded clusters. Individual nodes or groups of nodes can easily be stopped and started again. In addition to all the listed parameters of **mlaunch** below, you can pass in any arbitrary options that a `mongos` or `mongod` binary would understand, and **mlaunch** will pass them on to the correct binary. 
 
 
-### Required Parameters
+## General Parameters
 
-**mlaunch** requires _exactly one_ of the following parameters to run: `--single`, `--replicaset` or `--restart`. They are mutually exclusive and one must be specified for each **mlaunch** execution.
+The following parameters work with all commands.
+
+###### Help
+`-h`, `--help` <br>
+shows the help text and exits.
+
+###### Version
+`--version` <br>
+shows the version number and exits.
+
+###### Verbosity 
+`--verbose` <br>
+This will print additional information, depending on each of the commands.
+
+###### Data Directory
+`--dir DIR` <br>
+This parameter changes the directory where **mlaunch** stores its data and log files. By default, the directory is the local directory `./data`, below the current working directory. 
+
+
+## `mlaunch` commands
+
+`mlaunch` uses different commands to initialize, stop, start and list test environments. The general syntax is:
+
+    mlaunch <command> [--parameters ...]
+
+where `<command>` is one of the following choices:
+
+* `init`: creates an initial environment and starts all nodes
+* `stop`: stops some or all nodes in the current environment
+* `start`: starts some or all nodes in the current environment 
+* `list`: shows and overview of the current environment and each node's status (down/running)
+
+ For a given environment (specified by its data directory with the `--dir` argument, the default is `./data`), the `init` command only needs to be called once. `mlaunch` stores the configuration in a config file within the data directory, called `.mlaunch_startup`. With this file, mlaunch remembers the configuration and can `start` and `stop` nodes when required. 
+
+ Each command and its parameters is explained below.
+
+
+### `init` command
+
+This command initializes and starts MongoDB stand-alone instances, replica sets, or sharded clusters. It only needs to be called once for each environment (specified by its data directory with the `--dir` argument, the default is `./data`).
+
+
+#### Usage
+
+    mlaunch [init] (--single | --replicaset | --restart)
+                   [--verbose] [--dir DIR] [--port PORT] [--authentication] [--binarypath PATH]
+                   [--nodes NUM] [--arbiter] [--name NAME] 
+                   [--sharded S [S ...]] [--config N] [--mongos N]  
+
+For convenience and backwards compatibility, the `init` command is the default command and can be omitted.
+
+#### Required `init` Parameters
+
+The `init` command requires _exactly one_ of the following two parameters to run: `--single`, or `--replicaset`. They are mutually exclusive and one must be specified for each `mlaunch init` execution.
 
 ###### Single Node
 `--single` <br>
@@ -33,58 +79,8 @@ This parameter will create a replica set rather than a single node. Other [repli
 > 
 > This command would start a replica set with (by default) 3 nodes on ports 27017, 27018, 27019.
 
-<br>
-###### Restart Existing Environment
-`--restart`, `--restore` (alias) <br>
-Either of these options will search for a `.mlaunch` directory under the given "`--dir`" directory (by default `./data`, see [Data Directory](./mlaunch#data-directory)). This is where **mlaunch** stores information about previous starts. If such a directory exists, **mlaunch** will restart the same setup as before. This is useful if you need to tear down and bring up the same environment multiple times.
 
-
-### General Parameters
-
-###### Help
-`-h`, `--help` <br>
-shows the help text and exits.
-
-###### Version
-`--version` <br>
-shows the version number and exits.
-
-###### Verbosity 
-`--verbose` <br>
-In addition to launching the specified setup, this parameter will print how each of the instances was launched.
-
-###### Data Directory
-`--dir DIR` <br>
-This parameter changes the directory where **mlaunch** stores its data and log files. By default, the directory is the local directory `./data`, below the current working directory. 
-
-###### Start Port 
-`--port PORT` <br>
-Uses `PORT` as the start port number for the first instance, and increases the number by one for each additional instance (mongod/mongos). By default, the start port value is MongoDB's standard port 27017. Use this parameter to start several setups in parallel on different port ranges. 
-
-> ###### Example
->     
->     mlaunch --replicaset --nodes 3 --port 30000
-> 
-> This command would start a replica set of 3 nodes using ports 30000, 30001 and 30002.
-
-<br>
-###### Authentication
-`--authentication` <br>
-This parameter enables authentication on your setup. It will transparently work with single instances (that require `--auth`) as well as replica sets and sharded environments (that require `--keyFile`). There is no need to additionally specify a keyfile, a random keyfile will be generated for you.
-
-###### Binary Path
-`--binarypath PATH` <br>
-Will set the path where **mlaunch** looks for the binaries of `mongod` and `mongos` to the provided `PATH`. By default, the $PATH environment variable is used to determine which binary is started. You can use this option to overwrite the default setting. This is useful for example if you compile your own source code and want mlaunch to use the compiled version.
-
-> ###### Example
->     
->     mlaunch --single --binarypath ./build/bin
-> 
-> This command will look for the `mongod` binary in `./build/bin/mongod` instead of the default location.
-
-<br>
-
-### Replica Set Parameters
+#### Replica Set Parameters
 
 The following parameters change how a replica set is set up. These parameters require that you picked the `--replicaset` option from the [required parameters](./mlaunch#required-parameters).
 
@@ -113,7 +109,7 @@ If this parameter is present, an additional arbiter is added to the replica set.
 <br>
 ###### Replica Set Name
 `--name NAME` <br>
-This option lets you modify the name of the replica set. This will change both the name and the sub-directory of the `dbpath`. This option is only allowed for a single replica sets and will not work in sharded setups, where replica set names are given automatically. The default name is `replset`.
+This option lets you modify the name of the replica set. This will change both the name and the sub-directory of the `dbpath`. This option is only allowed for a single replica sets and will not work in sharded setups, where replica set names are equivalent to the shard names. The default name is `replset`.
 
 > ###### Example
 >     
@@ -122,7 +118,7 @@ This option lets you modify the name of the replica set. This will change both t
 > This command will create a replica set with the name `my_rs_1` and will also store the dbpath and log files under `./data/my_rs_1`. 
 
 <br>
-### Sharding Parameters 
+#### Sharding Parameters 
 
 The following parameters influence the setup of a sharded environment. Each shard will be a copy of the previously specified setup, be it a single instance or a replica set.
 
@@ -153,5 +149,218 @@ This parameter determines, how many config servers are launched in a sharded env
 ###### Mongos
 `--mongos N` <br>
 This parameter determines, how many `mongos` instances are launched in a sharded environment. The default number is 1. With this setting, the default can be changed to `N` mongos instances.
+
+
+#### Optional `init` Parameters
+
+
+###### Start Port 
+`--port PORT` <br>
+Uses `PORT` as the start port number for the first instance, and increases the number by one for each additional instance (mongod/mongos). By default, the start port value is MongoDB's standard port 27017. Use this parameter to start several setups in parallel on different port ranges. 
+
+> ###### Example
+>     
+>     mlaunch --replicaset --nodes 3 --port 30000
+> 
+> This command would start a replica set of 3 nodes using ports 30000, 30001 and 30002.
+
+<br>
+###### Authentication
+`--authentication` <br>
+This parameter enables authentication on your setup. It will transparently work with single instances (that require `--auth`) as well as replica sets and sharded environments (that require `--keyFile`). There is no need to additionally specify a keyfile, a random keyfile will be generated for you.
+
+###### Binary Path
+`--binarypath PATH` <br>
+Will set the path where **mlaunch** looks for the binaries of `mongod` and `mongos` to the provided `PATH`. By default, the $PATH environment variable is used to determine which binary is started. You can use this option to overwrite the default setting. This is useful for example if you compile your own source code and want mlaunch to use the compiled version.
+
+> ###### Example
+>     
+>     mlaunch --single --binarypath ./build/bin
+> 
+> This command will look for the `mongod` binary in `./build/bin/mongod` instead of the default location.
+
+<br>
+
+
+### `stop` command
+
+The `stop` command stops some or all running nodes in the current environment, depending on the specified tags. If no tags are specified, `mlaunch stop` will stop all nodes. If one or more tags are specified, `mlaunch stop` will only stop the nodes that have all of the given tags (set intersection).
+
+
+#### Usage
+
+    mlaunch stop [tag [tag ...]] [--dir] [--verbose]
+
+
+#### Tag Parameters
+
+The following tags are used with mlaunch, although not all tags are present in every environment:
+
+* `all`: all nodes in the environment.
+* `running`: all currently running nodes.
+* `down`: all currently down nodes.
+* `mongos`: all mongos processes carry this tag.
+* `mongod`: all mongod processes (including arbiters and config servers).
+* `config`: all config servers
+* `shard`: this tag is only used to identify a specific shard number (see below).
+* `<shard name>`: for sharded environments, each member of a shard carries the shard name as a tag, e.g. "shard-a".
+* `primary`: all running primary nodes.
+* `secondary`: all running secondary nodes.
+* `arbiter`: all arbiters.
+* `<port number>`: each node carries its port number as a tag.
+
+
+If a single tag is specified for the `stop` command, the nodes matching this tag will be stopped. If multiple tags are specified, only the nodes matching **all tags** are stopped. Each tag will narrow down the set of matches further.
+
+> ###### Example
+>     
+>     mlaunch stop
+> 
+> This command stops all running nodes in the current environment.
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch stop mongos
+> 
+> This command stops all running mongos processes in the current environment.
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch stop shard-a secondary
+> 
+> This command stops all running secondary nodes of the shard called 'shard-a' in the current environment.
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch stop config primary
+> 
+> This command would not stop any nodes, because there is no node with both tags `config` and `primary`.
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch stop 27017
+> 
+> This command would stop the node running on port 27017.
+
+
+
+In addition, some tags can be combined with a succeeding number. These tags are: `mongos`, `shard`, `config`, `secondary`. 
+
+
+> ###### Example
+>     
+>     mlaunch stop shard 1
+> 
+> This command stops all members of shard 1 in the current _sharded_ environment.
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch stop shard 2 primary
+> 
+> This command stops the primary of the second shard in the current _sharded_ environment.
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch stop secondary 1
+> 
+> This command stops the first secondary node of all shards if the environment is _sharded_. If the environment is a _replicaset_, it only applies to the first secondary.
+
+
+
+
+### `start` command
+
+The `start` command starts some or all nodes that are currently down in the current environment, depending on the specified tags. If no tags are specified, `mlaunch start` will start all nodes. If one or more tags are specified, `mlaunch start` will only start the nodes that have all of the given tags (set intersection).
+
+
+#### Usage
+
+    mlaunch start [tag [tag ...]] [--dir DIR] [--verbose]
+
+
+#### Tag Parameters
+
+The following tags are used with mlaunch, although not all tags are present in every environment:
+
+* `all`: all nodes in the environment.
+* `running`: all currently running nodes.
+* `down`: all currently down nodes.
+* `mongos`: all mongos processes carry this tag.
+* `mongod`: all mongod processes (including arbiters and config servers).
+* `config`: all config servers
+* `shard`: this tag is only used to identify a specific shard number (see below).
+* `<shard name>`: for sharded environments, each member of a shard carries the shard name as a tag, e.g. "shard-a".
+* `arbiter`: all arbiters.
+* `<port number>`: each node carries its port number as a tag.
+
+Different to the `stop` command, there tags for `primary` and `secondary` are not available for the `start` command. This is because the replica set state of a running node is undetermined.
+
+For examples, see the [`mlaunch stop`](./mlaunch#stop-command) section.
+
+
+### `list` command
+
+The `list` command shows an overview of all nodes in the current environment, as well as their status (running/down) and port. With the optional `--verbose` flag, the list command also shows all tags for each node. 
+
+
+#### Usage
+
+    mlaunch list [--verbose]
+
+
+> ###### Example
+>     
+>     mlaunch list
+>
+>     PROCESS          STATUS     PORT
+>     
+>     mongos           running    27017
+>     mongos           running    27018
+>     
+>     config server    running    27025
+>     config server    running    27026
+>     config server    down       27027
+>     
+>     shard01
+>         primary      running    27019
+>         secondary    running    27020
+>         arbiter      running    27021
+>     
+>     shard02
+>         mongod       down       27022
+>         mongod       down       27023
+>         mongod       down       27024
+>
+> This command displays a list of all nodes, their status and port number. In this case, the environment was started with
+>
+>     mlaunch --sharded 2 --replicaset --nodes 2 --arbiter --config 3 --mongos 2
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch list --verbose
+>
+>     PROCESS      STATUS     PORT     TAGS
+>    
+>     primary      running    27017    27017, all, mongod, primary, running
+>     secondary    running    27018    27018, all, mongod, running, secondary
+>     mongod       down       27019    27019, all, down, mongod    
+>  
+> This command displays a list of all nodes, their status and port number, and in addition, their tags. In this case, the environment was started with
+>
+>     mlaunch --replicaset
 
 
