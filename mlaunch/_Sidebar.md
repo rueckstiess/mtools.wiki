@@ -22,13 +22,20 @@
 [`--config`](./mlaunch#config-servers) number of config servers <br>
 [`--mongos`](./mlaunch#mongos) number of mongos nodes <br>
 
+**Authentication Parameters** <br>
+[`--auth`](./mlaunch#authentication) enable auth <br>
+[`--username`](./mlaunch#username) change default user <br>
+[`--password`](./mlaunch#password) change default password <br>
+[`--auth-db`](./mlaunch#authentication-database) change default database for user <br>
+[`--auth-roles`](./mlaunch#privilege-roles) change default roles for user <br>
+
 **Optional Parameters** <br>
 [`--port`](./mlaunch#start-port) start port for setup <br>
-[`--authentication`](./mlaunch#authentication) enable auth <br>
 [`--binarypath`](./mlaunch#binary-path) specify path for binaries <br>
 
 
 [**`stop` Command**](./mlaunch#stop-command) <br>
+[**`kill` Command**](./mlaunch#kill-command) <br>
 [**`start` Command**](./mlaunch#start-command) <br>
 [**`list` Command**](./mlaunch#list-command) <br>
 

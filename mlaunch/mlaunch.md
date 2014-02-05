@@ -47,10 +47,14 @@ This command initializes and starts MongoDB stand-alone instances, replica sets,
 
 #### Usage
 
-    mlaunch [init] (--single | --replicaset | --restart)
-                   [--verbose] [--dir DIR] [--port PORT] [--authentication] [--binarypath PATH]
-                   [--nodes NUM] [--arbiter] [--name NAME] 
-                   [--sharded S [S ...]] [--config N] [--mongos N]  
+    mlaunch init [-h] [--dir DIR] (--single | --replicaset) 
+                      [--nodes NUM] [--arbiter] [--name NAME] 
+                      [--sharded N [N ...]] [--config NUM] [--mongos NUM]
+                      [--auth] [--username USERNAME] [--password PASSWORD] 
+                      [--auth-db DB] [--auth-roles [ROLE [ROLE ...]]]
+                      [--port PORT] [--binarypath PATH] 
+                      [--verbose] 
+
 
 For convenience and backwards compatibility, the `init` command is the default command and can be omitted.
 
@@ -151,6 +155,57 @@ This parameter determines, how many config servers are launched in a sharded env
 This parameter determines, how many `mongos` instances are launched in a sharded environment. The default number is 1. With this setting, the default can be changed to `N` mongos instances.
 
 
+#### Authentication Parameters
+
+<br>
+###### Authentication
+`--auth` <br>
+This parameter enables authentication on your setup. It will transparently work with single instances (that require `--auth`) as well as replica sets and sharded environments (that require `--keyFile`). There is no need to additionally specify a keyfile, a random keyfile will be generated for you.
+A username and password will also be set up, either on the mongos for sharded environments, or on the primary node for replica sets or on a single node.
+
+<br>
+###### Username
+`--username` <br>
+This parameter changes the default username `user` to the specified user.
+
+<br>
+###### Password
+`--password` <br>
+This parameter changes the default password `password` to the specified password. <br>
+
+Note: the default password is chosen deliberately to be easy to remember or guess. `mlaunch` is meant for testing and
+issue reproduction, not for production use. Even a strong password will not guarantee security with `mlaunch`-generated 
+environments, because the username and password are included in the data/.mlaunch_startup file in clear text. 
+
+<br>
+###### Authentication Database
+`--auth-db` <br>
+This parameter changes the default database `admin` to another database for the user to be created in..
+
+Note: If you change the database, it may not be possible for `mlaunch` to execute certain commands due to missing privileges. This may lead to
+unexpected behavior for some `mlaunch` operations, like for example `mlaunch stop`, which uses the internal `shutdown` command. If this is the case, 
+use `mlaunch kill` instead.
+
+<br>
+###### Privilege Roles
+`--auth-roles` <br>
+This parameter changes the initial default roles that the user will receive. The default roles are `dbAdminAnyDatabase`,
+`readWriteAnyDatabase`,  `userAdminAnyDatabase` and `clusterAdmin`. You can provide different roles with this parameter, separated by spaces.
+
+Note: If you change the default roles, it may not be possible for `mlaunch` to execute certain commands due to missing privileges. This may lead to
+unexpected behavior for some `mlaunch` operations, like for example `mlaunch stop`, which uses the internal `shutdown` command. If this is the case, 
+use `mlaunch kill` instead.
+
+
+> ###### Example
+>     
+>     mlaunch --sharded 2 --single --auth --auth-user thomas --auth-password my_s3cr3t_p4ssw0rd
+> 
+> This command would start a sharded cluster with 2 single shards, 1 config server, 1 mongos, and create the user `thomas` with password `my_s3cr3t_p4ssw0rd`.
+> It will use the default roles and place the user in the `admin` database. `mlaunch` will 
+
+
+
 #### Optional `init` Parameters
 
 
@@ -164,10 +219,6 @@ Uses `PORT` as the start port number for the first instance, and increases the n
 > 
 > This command would start a replica set of 3 nodes using ports 30000, 30001 and 30002.
 
-<br>
-###### Authentication
-`--authentication` <br>
-This parameter enables authentication on your setup. It will transparently work with single instances (that require `--auth`) as well as replica sets and sharded environments (that require `--keyFile`). There is no need to additionally specify a keyfile, a random keyfile will be generated for you.
 
 ###### Binary Path
 `--binarypath PATH` <br>
@@ -184,12 +235,16 @@ Will set the path where **mlaunch** looks for the binaries of `mongod` and `mong
 
 ### `stop` command
 
-The `stop` command stops some or all running nodes in the current environment, depending on the specified tags. If no tags are specified, `mlaunch stop` will stop all nodes. If one or more tags are specified, `mlaunch stop` will only stop the nodes that have all of the given tags (set intersection).
+The `stop` command stops some or all running nodes in the current environment, depending on the specified tags, by sending the `shutdown` command to the mongod or mongos instance.
+If no tags are specified, `mlaunch stop` will stop all nodes. If one or more tags are specified, `mlaunch stop` will only stop the nodes that have all of the given tags (set intersection).
+
+In authenticated environments, the `stop` command requires a user in the `admin` database with the `clusterAdmin` role. Otherwise the `stop` command
+will not succeed. In that case, you can use the `kill` command instead.
 
 
 #### Usage
 
-    mlaunch stop [tag [tag ...]] [--dir] [--verbose]
+    mlaunch stop [TAG [TAG ...]] [--dir DIR] [--verbose]
 
 
 #### Tag Parameters
@@ -279,6 +334,40 @@ In addition, some tags can be combined with a succeeding number. These tags are:
 
 
 
+### `kill` command
+
+The `kill` command stops some or all running nodes in the current environment, depending on the specified tags, by sending the processes the `SIGTERM` (15) signal. 
+If no tags are specified, `mlaunch kill` will kill all nodes. If one or more tags are specified, `mlaunch kill` will only stop the nodes that have all of the given tags (set intersection).
+This works even if there is no `admin` user with the `clusterAdmin` role.
+
+Instead of the `SIGTERM` signal, other signals can be specified with the `--signal` parameter. (not available on Windows) 
+
+
+#### Usage
+
+    mlaunch kill [TAG [TAG ...]] [--signal S] [--dir DIR] [--verbose]
+
+
+#### Tag Parameters
+
+The tags for the `kill` command are the same as for the [`stop` command]((./mlaunch#stop-command).
+
+
+> ###### Example
+>     
+>     mlaunch kill
+> 
+> This command sends signal `SIGTERM` (15) to all running processes in the current environment.
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch kill --signal SIGUSR1
+> 
+> This command sends signal `SIGUSR1` (30) to all running processes in the current environment, which in MongoDB causes a log rotation.
+
+
 
 ### `start` command
 
@@ -287,7 +376,7 @@ The `start` command starts some or all nodes that are currently down in the curr
 
 #### Usage
 
-    mlaunch start [tag [tag ...]] [--dir DIR] [--verbose]
+    mlaunch start [TAG [TAG ...]] [--dir DIR] [--verbose]
 
 
 #### Tag Parameters
@@ -317,7 +406,7 @@ The `list` command shows an overview of all nodes in the current environment, as
 
 #### Usage
 
-    mlaunch list [--verbose]
+    mlaunch list [--dir DIR] [--verbose]
 
 
 > ###### Example
