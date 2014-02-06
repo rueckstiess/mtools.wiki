@@ -163,6 +163,7 @@ Short form for `{ "$array" : { "of" : VALUE, "number" : NUMBER } }`.
 
 
 
+## TODO 
 
 ### `$email`
 
@@ -170,7 +171,12 @@ Short form for `{ "$array" : { "of" : VALUE, "number" : NUMBER } }`.
 
 ### `$geo`
 
+### `$float`
 
+### `$uuid`
 
+### `$ref`
+
+`{"$ref": "field"}` refers to the value from that field.
 
 
