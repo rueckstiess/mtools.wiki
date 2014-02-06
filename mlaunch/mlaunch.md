@@ -154,10 +154,10 @@ This parameter determines, how many config servers are launched in a sharded env
 `--mongos N` <br>
 This parameter determines, how many `mongos` instances are launched in a sharded environment. The default number is 1. With this setting, the default can be changed to `N` mongos instances.
 
+<br>
 
 #### Authentication Parameters
 
-<br>
 ###### Authentication
 `--auth` <br>
 This parameter enables authentication on your setup. It will transparently work with single instances (that require `--auth`) as well as replica sets and sharded environments (that require `--keyFile`). There is no need to additionally specify a keyfile, a random keyfile will be generated for you.
@@ -173,9 +173,7 @@ This parameter changes the default username `user` to the specified user.
 `--password` <br>
 This parameter changes the default password `password` to the specified password. <br>
 
-Note: the default password is chosen deliberately to be easy to remember or guess. `mlaunch` is meant for testing and
-issue reproduction, not for production use. Even a strong password will not guarantee security with `mlaunch`-generated 
-environments, because the username and password are included in the data/.mlaunch_startup file in clear text. 
+Note: the default password is chosen deliberately to be easy to remember or guess. `mlaunch` is meant for testing and issue reproduction, not for production use. Even a strong password will not guarantee security with mlaunch-generated environments, because the username and password are included in the `data/.mlaunch_startup` file in clear text. 
 
 <br>
 ###### Authentication Database
