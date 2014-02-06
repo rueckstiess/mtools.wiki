@@ -9,10 +9,10 @@
 **Database Parameters** <br>
 [`--host HOST`](./mgenerate#host) host to connect to <br>
 [`--port PORT`](./mgenerate#port) port to connect to <br>
-[`--database D`](./mgenerate#database) database to insert docs <br>
-[`--collection C`](./mgenerate#collection) collection to insert docs <br>
+[`--database D`](./mgenerate#database) database to insert <br>
+[`--collection C`](./mgenerate#collection) collection to insert <br>
 [`--drop`](./mgenerate#drop) drops collection before <br>
-['--write-concern W'](./mgenerate#write-concern) write concern <br>
+[`--write-concern W`](./mgenerate#write-concern) write concern <br>
 
 **Operators** <br>
 [`$objectid`](./mgenerate#objectid-operator) random ObjectId <br>
