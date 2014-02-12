@@ -72,13 +72,13 @@ The following values are possible for `GROUP` for most plots (some plots may not
 > ###### Example
 >     
 >     mlogfilter mongod.log --operation update --namespace test.users |
->       mplotqueries --type histogram --group 'query: { _id: "([^"]*)" }'
+>       mplotqueries --type histogram --group "_id: ObjectId\('([^']+)'\)"
 
 > This command combination creates a histogram plot on duration of all the update operations on the 
-> `test.users` collection and groups the updates based on the `_id` object id (extracted by the 
+> `test.users` collection and groups the updates based on the `_id` ObjectId (extracted by the 
 > regular expression). If parentheses are present in the regular expression, then only the first matched
-> group is being used as the group string. If parentheses are not present, the full regex match is being
-> used as group string.
+> group is being used as the group string (in this case, the 24 hex characters in the ObjectId). If parentheses are not present, the full regex match is being
+> used as group string. Parentheses (and other reserved symbols) that need to be matched literally (like the parentheses in `ObjectId('...')` above) need to be escaped with a `\`.
 >
 > If the number of groups is large, like in this example, it can be reduced with the [`--group-limit`](./mplotqueries#group-limits) option below.
 > ![Example plot: regex groups](./mplotqueries/img/mplotqueries_group_regex.png)
