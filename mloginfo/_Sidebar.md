@@ -8,7 +8,7 @@
 [**Default Information**](./mloginfo#default-information) <br>
 
 **Sections** <br>
-[`--queries`](./mloginfo#queries-section) shows query aggregation <br>
-[`--restarts`](./mloginfo#restarts-section) shows restart time and version <br>
-[`--distinct`](./mloginfo#distinct-section) shows distinct list of log lines <br>
-[`--connections`](./mloginfo#connections-section) shows connections statistics <br>
+[`--queries`](./mloginfo#queries-section) query aggregation <br>
+[`--restarts`](./mloginfo#restarts-section) restart time and version <br>
+[`--distinct`](./mloginfo#distinct-section) distinct list of log lines <br>
+[`--connections`](./mloginfo#connections-section) connections statistics <br>
