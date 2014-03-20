@@ -58,7 +58,7 @@ This overview is very useful to know which indexes to create to get the best per
 >
 >     mloginfo mongod.log --queries
 >     
-> In addition to the default information, this command will also output the `QUERIES` section:
+> In addition to the default information, this command will also output the `QUERIES` section (scroll to right for full output):
 >
 >     QUERIES
 >     
