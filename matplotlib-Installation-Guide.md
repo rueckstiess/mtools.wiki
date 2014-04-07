@@ -7,7 +7,7 @@ On Debian/Ubuntu Linux, matplotlib can be installed via apt-get:
 
 
 ## Mac OS X
-On Mac OS X, it can be a little tricky to install matplotlib. This guide shows how matplotlib can be installed for Lion and Mountain Lion, following [these instructions](http://practicalcomputing.org/node/69).
+On Mac OS X, it can be a little tricky to install matplotlib. This guide shows how matplotlib can be installed for Lion and Mountain Lion, following [these instructions](http://practicalcomputing.org/node/69). Mavericks (10.9.x) ships with an older version of matplotlib (version 1.1.1), and some features will not work with that version. It is recommended to upgrade to the latest version following the same steps.
 
 #### 1. Install Apple's Command Line Tools
 
@@ -51,12 +51,20 @@ This step is only required if pip is not installed yet.
     
         sudo easy_install pip
 
-#### 5. Install matplotlib (with pip)  
+#### 5. Install / Upgrade matplotlib (with pip)  
              
         sudo pip install matplotlib
 
+or if you already have an older version installed, run:
 
-To confirm that everything worked, run `python` and check that `import matplotlib` does not raise any errors.
+        sudo pip install matplotlib --upgrade
+
+
+To confirm that everything worked, run 
+
+        python -c 'import matplotlib; print matplotlib.__version__'
+
+and confirm that you have at least version 1.3.1 or higher.
 
 
 ## Windows
