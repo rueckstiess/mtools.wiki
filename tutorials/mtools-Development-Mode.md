@@ -36,7 +36,7 @@ You can always switch back to the current stable version, which is under the mas
 
     git checkout master
 
-to switch to the stable master branch, and change back to the release candidate branch with 
+to switch to the stable master branch, and change back to the unstable branch with 
 
     git checkout develop
 
