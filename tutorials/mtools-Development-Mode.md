@@ -1,4 +1,4 @@
-This page provides the required steps to switch your mtools installation into "development" mode. This will let you test beta and release candidate versions as well as your own feature implementations and bugfixes, while still providing an easy fallback to the stable `master` branch. 
+This page provides the required steps to switch your mtools installation into "development" mode. This will let you test the develop branch, beta and release candidate versions as well as your own feature implementations and bugfixes, while still providing an easy fallback to the stable `master` branch. 
 
 ### Steps to move from a pip installation to "develop" mode
 
@@ -12,10 +12,10 @@ This page provides the required steps to switch your mtools installation into "d
 
     If you have forked mtools to your own account, just replace `rueckstiess` with your own github username.
 
-3. Change into that `mtools` folder and check out the desired release candidate branch (in this example `v1.1rc0`)
+3. Change into that `mtools` folder and check out the desired unstable branch (in this example `develop`)
         
         cd mtools
-        git checkout v1.1rc0
+        git checkout develop
 
 4. Install scripts in "development" mode 
 
@@ -38,9 +38,11 @@ You can always switch back to the current stable version, which is under the mas
 
 to switch to the stable master branch, and change back to the release candidate branch with 
 
-    git checkout v1.1rc0
+    git checkout develop
 
 You can always confirm your current version with the `--version` parameter on any of the tools.
 
     mloginfo --version
 
+
+Note: Instead of `develop` you can also check out any other branches, like release candidates. 
