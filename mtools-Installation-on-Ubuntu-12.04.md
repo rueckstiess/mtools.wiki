@@ -65,8 +65,7 @@ Note: This will take several minutes installing all the required dependencies an
 ### 6. Install mtools
 
 1. Run `sudo pip install mtools`
-
-Confirm that you have all the dependencies installed by running `mplotqueries --version`. It should print out `mtools version 1.1.5` (or above), and no warning about not finding matplotlib.
+2. Verify that you have all the dependencies installed by running `mplotqueries --version`. It should print out `mtools version 1.1.5` (or above), and no warning about not finding matplotlib.
 
 
 
