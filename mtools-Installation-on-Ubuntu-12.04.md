@@ -1,5 +1,3 @@
-# mtools Installation on Ubuntu 12.04
-
 This installation guide provides step-by-step instructions to install mtools on Ubuntu Desktop version 12.04 64-bit ([link to .iso image](http://releases.ubuntu.com/precise/ubuntu-12.04.4-desktop-amd64.iso)).
 
 ## Overview
