@@ -162,6 +162,46 @@ Builds an array of elements of given length. Can be combined with $number to cre
 Short form for `{ "$array" : { "of" : VALUE, "number" : NUMBER } }`.
 
 
+## An Example to populate a "Users" collection
+
+```json
+{
+    "user": {
+        "name": {
+            "first": {"$choose": ["Liam", "Noah", "Ethan", "Mason", "Logan", "Jacob", "Lucas", "Jackson", "Aiden", "Jack", "James", "Elijah", "Luke", "William", "Michael", "Alexander", "Oliver", "Owen", "Daniel", "Gabriel", "Henry", "Matthew", "Carter", "Ryan", "Wyatt", "Andrew", "Connor", "Caleb", "Jayden", "Nathan", "Dylan", "Isaac", "Hunter", "Joshua", "Landon", "Samuel", "David", "Sebastian", "Olivia", "Emma", "Sophia", "Ava", "Isabella", "Mia", "Charlotte", "Emily", "Abigail", "Avery", "Harper", "Ella", "Madison", "Amelie", "Lily", "Chloe", "Sofia", "Evelyn", "Hannah", "Addison", "Grace", "Aubrey", "Zoey", "Aria", "Ellie", "Natalie", "Zoe", "Audrey", "Elizabeth", "Scarlett", "Layla", "Victoria", "Brooklyn", "Lucy", "Lillian", "Claire", "Nora", "Riley", "Leah"] },
+            "last": {"$choose": ["Smith", "Jones", "Williams", "Brown", "Taylor", "Davies", "Wilson", "Evans", "Thomas", "Johnson", "Roberts", "Walker", "Wright", "Robinson", "Thompson", "White", "Hughes", "Edwards", "Green", "Hall", "Wood", "Harris", "Lewis", "Martin", "Jackson", "Clarke", "Clark", "Turner", "Hill", "Scott", "Cooper", "Morris", "Ward", "Moore", "King", "Watson", "Baker" , "Harrison", "Morgan", "Patel", "Young", "Allen", "Mitchell", "James", "Anderson", "Phillips", "Lee", "Bell", "Parker", "Davis"] }
+        }, 
+        "gender": {"$choose": ["female", "male"]},
+        "age": "$number", 
+        "address": {
+            "street": {"$string": {"length": 10}}, 
+            "house_no": "$number",
+            "zip_code": {"$number": [10000, 99999]},
+            "city": {"$choose": ["Manhattan", "Brooklyn", "New Jersey", "Queens", "Bronx"]}
+        },
+        "phone_no": { "$missing" : { "percent" : 30, "ifnot" : {"$number": [1000000000, 9999999999]} } },
+        "created_at": {"$date": ["2010-01-01", "2014-07-24"] },
+        "is_active": {"$choose": [true, false]}
+    },
+    "tags": {"$array": {"of": {"label": "$string", "id": "$oid", "subtags": 
+        {"$missing": {"percent": 80, "ifnot": {"$array": ["$string", {"$number": [2, 5]}]}}}}, "number": {"$number": [0, 10] }}}
+}
+```
+
+Some comments:
+
+- The gender is independent of the name. Currently the template language has no way of referring to results of already computed fields.
+- The tags are just random strings, it's unlikely that there are any repetitions.
+
+
+## Already Implemented but Need Documentation 
+
+### `$geo`
+
+### `$point`
+
+### `$float`
+
 
 ## TODO 
 
@@ -169,14 +209,11 @@ Short form for `{ "$array" : { "of" : VALUE, "number" : NUMBER } }`.
 
 ### `$concat`
 
-### `$geo`
-
-### `$float`
-
 ### `$uuid`
+
 
 ### `$ref`
 
-`{"$ref": "field"}` refers to the value from that field.
+`{"$ref": "field"}` refers to the value from that field. This will allow to have dependencies on fields, e.g. if the gender is female, pick female names, see "Users" example above.
 
 
