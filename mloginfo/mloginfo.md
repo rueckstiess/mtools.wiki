@@ -5,7 +5,7 @@
 
     mloginfo [-h] [--version] logfile
              [--verbose] 
-             [--restarts] [--distinct] [--connections]
+             [--queries] [--restarts] [--distinct] [--connections]
 
 
 ### General Parameters
