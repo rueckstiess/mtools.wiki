@@ -159,3 +159,9 @@ The connections section returns general information about openend and closed con
 >     192.168.0.21      opened: 39176      closed: 38779 
 >     192.168.0.24      opened: 38225      closed: 37841
 
+
+<br>
+##### Replica Set State Changes (rsstate) Section
+
+
+
