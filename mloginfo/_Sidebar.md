@@ -12,3 +12,5 @@
 [`--restarts`](./mloginfo#restarts-section) restart time and version <br>
 [`--distinct`](./mloginfo#distinct-section) distinct list of log lines <br>
 [`--connections`](./mloginfo#connections-section) connections statistics <br>
+[`--rsstate`](./mloginfo#replica-set-state-changes-rsstate-section) replicaset state changes <br>
+
