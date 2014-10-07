@@ -5,7 +5,7 @@
 
     mloginfo [-h] [--version] logfile
              [--verbose] 
-             [--queries] [--restarts] [--distinct] [--connections]
+             [--queries] [--restarts] [--distinct] [--connections] [--rsstate]
 
 
 ### General Parameters
@@ -31,9 +31,12 @@ By default, **mloginfo** will output general information about the log file, inc
 > 
 >     mloginfo mongod.log
 >
->     start of logfile: Jul 16 23:59:01
->       end of logfile: Jul 19 18:36:54
->         line numbers: 2123476
+>               source: mongod.log
+>                 host: example.com:27017
+>                start: 2014 Jul 16 23:59:01
+>                 end : 2014 Jul 19 18:36:54
+>          date format: ctime-pre2.4
+>               length: 2123476
 >               binary: mongod
 >              version: 2.2.2 -> 2.4.6
 
@@ -138,7 +141,7 @@ If some lines can't be matched with the "log2code" matcher, the number of unmatc
 ##### Connections Section
 
 `--connections` <br>
-The connections section returns general information about openend and closed connections in the log file, as well as statistics of opened and closed connections per unique IP address. 
+The connections section returns general information about opened and closed connections in the log file, as well as statistics of opened and closed connections per unique IP address. 
 
 > ###### Example
 > 
@@ -161,7 +164,25 @@ The connections section returns general information about openend and closed con
 
 
 <br>
-##### Replica Set State Changes (rsstate) Section
+##### Replica Set State Changes Section
 
+`--rsstate` <br>
 
+Outputs information about every detected replica set state change.
 
+> ###### Example
+> 
+>
+>     mloginfo mongod.log --rsstate
+>
+> In addition to the default information, this command also outputs replica set state changes.
+>
+>     RSSTATE
+>     date               host                        state/message
+>
+>     Oct 07 23:22:20    example.com:27017 (self)    replSet info electSelf 0
+>     Oct 07 23:22:21    example.com:27017 (self)    PRIMARY
+>     Oct 07 23:23:14    example.com:27017 (self)    replSet total number of votes is even - add arbiter or give one member an extra vote
+>     Oct 07 23:23:16    example.com:27018           STARTUP2
+>     Oct 07 23:23:32    example.com:27018           RECOVERING
+>     Oct 07 23:23:34    example.com:27018           SECONDARY
