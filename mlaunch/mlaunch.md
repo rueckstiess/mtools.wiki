@@ -419,7 +419,7 @@ The `list` command shows an overview of all nodes in the current environment, as
 
 #### Usage
 
-    mlaunch list [--dir DIR] [--verbose]
+    mlaunch list [--dir DIR] [--startup] [--tags]
 
 
 > ###### Example
@@ -449,11 +449,17 @@ The `list` command shows an overview of all nodes in the current environment, as
 >
 >     mlaunch --sharded 2 --replicaset --nodes 2 --arbiter --config 3 --mongos 2
 
+#### Optional Parameters
+
+###### Tags
+`--tags` <br>
+This option additionally shows a column with all the tags that the instance can be addressed with. Tags can be used to target certain instances for `start`, `stop`, `kill`, etc. commands.
+
 <br>
 
 > ###### Example
 >     
->     mlaunch list --verbose
+>     mlaunch list --tags
 >
 >     PROCESS      STATUS     PORT     TAGS
 >    
@@ -465,4 +471,22 @@ The `list` command shows an overview of all nodes in the current environment, as
 >
 >     mlaunch --replicaset
 
+
+###### Startup Strings
+`--startup` <br>
+This option additionally shows a column with the startup strings that was used to run the given instance. This is useful to if an instance needs to be started manually.
+
+<br>
+
+> ###### Example
+>     
+>     mlaunch list --startup
+>
+>     PROCESS      PORT     STATUS     PID     STARTUP COMMAND
+> 
+>     secondary    27017    running    4264    mongod --replSet replset --dbpath /tmp/data/replset/rs1/db --logpath /tmp/data/replset/rs1/mongod.log --port 27017 --logappend --fork -vv
+>     mongod       27018    running    4267    mongod --replSet replset --dbpath /tmp/data/replset/rs2/db --logpath /tmp/data/replset/rs2/mongod.log --port 27018 --logappend --fork -vv
+>     mongod       27019    running    4270    mongod --replSet replset --dbpath /tmp/data/replset/rs3/db --logpath /tmp/data/replset/rs3/mongod.log --port 27019 --logappend --fork -vv
+>  
+> This command displays a list of all nodes, their status and port number, and in addition, their startup commands. 
 
