@@ -397,6 +397,20 @@ Different to the `stop` command, there tags for `primary` and `secondary` are no
 
 For examples, see the [`mlaunch stop`](./mlaunch#stop-command) section.
 
+### `restart` command
+
+The `restart` command stops, then restarts some or all nodes in the current environment, depending on the specified tags. It is added for convenience and behaves like a `stop` and `start` command in succession. If no tags are specified, `mlaunch restart` will restart all nodes. If one or more tags are specified, `mlaunch restart` will only restart the nodes that have all of the given tags (set intersection).
+
+
+#### Usage
+
+    mlaunch restart [TAG [TAG ...]] [--dir DIR] [--verbose]
+
+
+#### Tag Parameters
+
+see [start](./mlaunch#start-command) and [stop](./mlaunch#stop-command) commands.
+
 
 ### `list` command
 

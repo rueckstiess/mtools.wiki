@@ -37,5 +37,6 @@
 [**`stop` Command**](./mlaunch#stop-command) <br>
 [**`kill` Command**](./mlaunch#kill-command) <br>
 [**`start` Command**](./mlaunch#start-command) <br>
+[**`restart` Command**](./mlaunch#restart-command) <br>
 [**`list` Command**](./mlaunch#list-command) <br>
 
