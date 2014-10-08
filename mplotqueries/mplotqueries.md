@@ -42,6 +42,11 @@ This option lets you overwrite the default title (the file name(s)) with a custo
 Events are written to the log file when they finish, and by default, mplotqueries plots the operation on the x-axis at that point in time. Sometimes, it can be useful to see when operations started instead. For operations that have a duration (queries, updates, etc.) mplotqueries can subtract the duration and plot the operation when it started instead. Turn this feature on with the `--optime-start` flag. 
 
 
+<br>
+###### Output to File
+`--output-file` <br>
+With this option, the plot can be written to a file rather than opening the interactive view window. The format is auto-recognized from the filename extension, with many supported formats, e.g. `.png`, `.pdf`, ...
+
 
 ### Groupings
 

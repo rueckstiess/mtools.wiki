@@ -6,7 +6,7 @@
 [`--logscale`](./mplotqueries#logarithmic-scale) enables log scale <br>
 [`--title`](./mplotqueries#custom-title) change title <br>
 [`--optime-start`](./mplotqueries#operation-start-time) plot ops when they started <br>
-
+[`--output-file`](./mplotqueries#output-to-file) writes plot to file instead <br>
 
 **Groupings** <br>
 [`--group`](./mplotqueries#group-by) choose grouping <br>
