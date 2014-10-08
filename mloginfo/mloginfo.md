@@ -31,14 +31,14 @@ By default, **mloginfo** will output general information about the log file, inc
 > 
 >     mloginfo mongod.log
 >
->               source: mongod.log
->                 host: example.com:27017
->                start: 2014 Jul 16 23:59:01
->                 end : 2014 Jul 19 18:36:54
->          date format: ctime-pre2.4
->               length: 2123476
->               binary: mongod
->              version: 2.2.2 -> 2.4.6
+>          source: mongod.log
+>            host: enter.local:27019
+>           start: 2014 Apr 09 23:16:20.437
+>             end: 2014 Apr 09 23:28:38.076
+>     date format: iso8601-local
+>          length: 653
+>          binary: mongod
+>         version: 2.6.0
 
 
 
