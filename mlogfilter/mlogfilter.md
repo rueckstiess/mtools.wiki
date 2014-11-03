@@ -133,6 +133,17 @@ filter by thread name (marked in square brackets after the timestamp in each lin
 > thread `[initandlisten]`.
 
 <br>
+###### Pattern
+`--pattern P` <br>
+filter by namespace `P`, where `P` has to be a JSON string inside single quotes. Only query, update and remove operations matching this query pattern (also called "query shape") are being returned. The order of fields doesn't matter, as they are re-ordered to a canonical pattern. The field names must be surrounded with double quotes to make valid JSON. 
+
+> ######Example
+> 
+>     mlogfilter mongod.log --pattern '{"_id": 1, "host": 1, "ns": 1}'
+> 
+> This will return all query, update and remove operations that match the pattern `{"_id": 1, "host": 1, "ns": 1}`.
+
+<br>
 ###### Duration 
 `--slow MS`, `--fast MS` <br>
 returns only operations that are slower/faster than `MS` milliseconds. Not all lines in a log file have a duration, those without do not match the filter and are not being returned. 
