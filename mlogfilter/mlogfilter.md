@@ -89,6 +89,7 @@ Markers help distinguish the source of merged log lines. Each merged line is pre
 
 Custom markers are also possible. Make sure the number of specified markers is the same as the number of provided log files.
 
+<br>
 ###### Timezone Adjustments
 `--timezone N [N ...]` <br>
 The timezone parameter adjusts the timestamp of the log lines in hours. If one timezone value is provided, it is applied globally to all log lines. You can also adjust individual log files by providing the same number of timezone parameters as log files. Each logfile is adjusted individually. For negative adjustments, the value has to be quoted, e.g. `"-2"`.
@@ -150,10 +151,12 @@ Note: the field names must be surrounded by double quotes for valid JSON.
 `--slow MS`, `--fast MS` <br>
 returns only operations that are slower/faster than `MS` milliseconds. Not all lines in a log file have a duration, those without do not match the filter and are not being returned. 
 
+<br>
 ###### Collection Scans
 `--scan` <br>
 This flag attempts to detect collection scans (not efficiently using an index) and returns only lines that match the detection heuristic. To match, a line has to have an `nscanned` value of 10000 or larger, and the ratio of `n` / `nscanned` must be larger than 100. These values have proven useful to detect collection scans.
 
+<br>
 ###### Keywords
 `--word WORD [WORD ...]` <br>
 Only lines that contain one or more of the provided words match this filter and are returned. 
