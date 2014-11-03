@@ -106,6 +106,7 @@ The timezone parameter adjusts the timestamp of the log lines in hours. If one t
 
 The next set of parameters filter for certain log lines, and lines are only returned if they match all the filters (if `--exclude` is set, a line is returned if it would normally not be returned, i.e. if it does not match one or more of the filters).
 
+<br>
 ###### Namespace
 `--namespace NS` <br>
 filter by namespace `NS`, where `NS` has to be of the form `<database>.<collection>`. Only lines matching this namespace are being returned. Note that the `$` sign can be matched by escaping it with `\$`. Currently, only one namespace can be specified.
@@ -121,6 +122,7 @@ filter by namespace `NS`, where `NS` has to be of the form `<database>.<collecti
 `--operation OP` <br>
 filter by operation `OP`, where `OR` can be any of `query`, `insert`, `update`, `delete`, `command`, `getmore`. Only the matching operations are returned. Currently, only one operation can be specified.
 
+<br>
 ###### Thread
 `--thread THREAD` <br>
 filter by thread name (marked in square brackets after the timestamp in each line). This is useful to trace a single connection to the database.
