@@ -19,8 +19,8 @@ This installation guide provides step-by-step instructions to install mtools on 
 
 3. Download and install NumPy 1.9.x (currently 1.9.2rc1)
     - There is no official 64bit binary package available, but an unofficial binary can be found at [http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy)
-    - download `numpy-1.9.2rc1+mlk-cp2.7-none-win_amd64.whl`
-    - in the Powershell, change into the Downloads directory and install with `pip.exe install numpy-1.9.2rc1+mlk-cp2.7-none-win_amd64.whl`
+    - download `numpy‑1.9.2rc1+mkl‑cp27‑none‑win_amd64.whl`
+    - in the Powershell, change into the Downloads directory and install with `pip.exe install numpy‑1.9.2rc1+mkl‑cp27‑none‑win_amd64.whl`
 
 4. Install `pyparsing` via pip
     - In the Powershell, run `pip.exe install pyparsing` (if you have not chosen to add Python to your `Path` environment variable in step 1, you need to change to the correct directory first, e.g. `C:\Python27\Scripts`)
