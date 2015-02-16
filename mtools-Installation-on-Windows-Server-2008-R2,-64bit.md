@@ -1,4 +1,4 @@
-This installation guide provides step-by-step instructions to install mtools on Microsoft Windows Server 2008 R2, based on 64bit packages. For the 32bit version, see [here](https://github.com/rueckstiess/mtools/wiki/mtools-Installation-on-Windows-Server-2008-R2,-32bit-version).
+This installation guide provides step-by-step instructions to install mtools on Microsoft Windows Server 2008 R2, based on 64bit packages. For the 32bit version, see [here](https://github.com/rueckstiess/mtools/wiki/mtools-Installation-on-Windows-Server-2008-R2,-32bit).
 
 ## Prerequisites
 
