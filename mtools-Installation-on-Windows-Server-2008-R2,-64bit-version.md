@@ -18,7 +18,7 @@ This installation guide provides step-by-step instructions to install mtools on 
     - install matplotlib
 
 3. Download and install NumPy 1.9.x (currently 1.9.2rc1)
-    - There is no official 64bit binary package available, but an unofficial binary can be found at [http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy)
+    - There is no official 64bit binary package available (see reason [here](http://spyder-ide.blogspot.de/2012/08/scientific-python-distribution-for.html)), but an unofficial binary can be found at [http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy](http://www.lfd.uci.edu/~gohlke/pythonlibs/#numpy)
     - download `numpy‑1.9.2rc1+mkl‑cp27‑none‑win_amd64.whl`
     - in the Powershell, change into the Downloads directory and install with `pip.exe install numpy‑1.9.2rc1+mkl‑cp27‑none‑win_amd64.whl`
 
