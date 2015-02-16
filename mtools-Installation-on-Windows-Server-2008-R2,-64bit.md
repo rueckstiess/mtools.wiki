@@ -11,7 +11,7 @@ This installation guide provides step-by-step instructions to install mtools on 
     - go to [https://www.python.org/downloads/](https://www.python.org/downloads/)
     - choose the latest 2.7.x folder
     - download `Windows x86-64 MSI Installer` (not the 32bit `Windows x86 MSI Installer`) 
-    - during installation, for convenience you can choose the "Add python.exe to Path" option (disabled by default)
+    - during installation, include the "Add python.exe to Path" option (disabled by default)
 
 2. Download and install matplotlib 1.4.x (currently 1.4.2)
     - go to [http://matplotlib.org/downloads.html](http://matplotlib.org/downloads.html) and download `matplotlib-1.4.2.win-amd64-py2.7.exe`
@@ -23,10 +23,13 @@ This installation guide provides step-by-step instructions to install mtools on 
     - in the Powershell, change into the Downloads directory and install with `pip.exe install numpy‑1.9.2rc1+mkl‑cp27‑none‑win_amd64.whl`
 
 4. Install `pyparsing` via pip
-    - In the Powershell, run `pip.exe install pyparsing` (if you have not chosen to add Python to your `Path` environment variable in step 1, you need to change to the correct directory first, e.g. `C:\Python27\Scripts`)
+    - In the Powershell, run `pip.exe install pyparsing`
 
-5. Install `mtools` via pip 
-    - In the Powershell, run `pip.exe install mtools` (if you have not chosen to add Python to your `Path` environment variable in step 1, you need to change to the correct directory first, e.g. `C:\Python27\Scripts`)
+5. Install `pymongo` via pip
+    - In the Powershell, run `pip.exe install pymongo`
+
+6. Install `mtools` via pip 
+    - In the Powershell, run `pip.exe install mtools`
 
 ## Usage
 
