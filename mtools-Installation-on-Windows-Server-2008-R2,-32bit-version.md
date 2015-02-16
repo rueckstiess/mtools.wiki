@@ -8,7 +8,9 @@ This installation guide provides step-by-step instructions to install mtools on 
 ## Installation Steps
 
 1. Download and install Python 2.7.x (currently 2.7.9)
-    - go to [https://www.python.org/downloads/](https://www.python.org/downloads/) and be sure to select 2.7.x and not 3.x.x
+    - go to [https://www.python.org/downloads/](https://www.python.org/downloads/) 
+    - choose latest 2.7.x folder
+    - download `Windows x86 MSI Installer` (not the 64bit `Windows x86-64 MSI Installer`)
     - during installation, for convenience you can choose the "Add python.exe to Path" option (disabled by default)
 
 2. Download and install matplotlib 1.4.x (currently 1.4.2)
