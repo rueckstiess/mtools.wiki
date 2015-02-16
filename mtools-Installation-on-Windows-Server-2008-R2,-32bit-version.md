@@ -1,4 +1,4 @@
-This installation guide provides step-by-step instructions to install mtools on Microsoft Windows Server 2008 R2.
+This installation guide provides step-by-step instructions to install mtools on Microsoft Windows Server 2008 R2, based on 32bit packages. For the 64bit version, see [here]().
 
 ## Prerequisites
 
@@ -8,15 +8,15 @@ This installation guide provides step-by-step instructions to install mtools on 
 ## Installation Steps
 
 1. Download and install Python 2.7.x (currently 2.7.9)
-    - go to [https://www.python.org/downloads/]() and be sure to select 2.7.x and not 3.x.x
+    - go to [https://www.python.org/downloads/](https://www.python.org/downloads/) and be sure to select 2.7.x and not 3.x.x
     - during installation, for convenience you can choose the "Add python.exe to Path" option (disabled by default)
 
 2. Download and install matplotlib 1.4.x (currently 1.4.2)
-    - go to [http://matplotlib.org/downloads.html]() and download `matplotlib-1.4.2.win32-py2.7.exe`
+    - go to [http://matplotlib.org/downloads.html](http://matplotlib.org/downloads.html) and download `matplotlib-1.4.2.win32-py2.7.exe`
     - install matplotlib
 
 3. Download and install NumPy 1.9.x (currently 1.9.1)
-    - go to [http://sourceforge.net/projects/numpy/files/NumPy/]() and click the folder for the latest stable version
+    - go to [http://sourceforge.net/projects/numpy/files/NumPy/](http://sourceforge.net/projects/numpy/files/NumPy/) and click the folder for the latest stable version
     - download `numpy-1.9.x-win32-superpack-python2.7.exe`
     - install NumPy
 
