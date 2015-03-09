@@ -109,7 +109,7 @@ Will not insert the key/value pair. A percentage of missing values can be specif
 
 
 ###### Missing Percentage
-`{ "$missing" : { "percentage" : 30, "ifnot" : VALUE } }` <br>
+`{ "$missing" : { "percent" : 30, "ifnot" : VALUE } }` <br>
 
 Will cause the key/value pair to be missing 30% of the time, and otherwise set the VALUE for the given key.
 
@@ -215,5 +215,4 @@ Some comments:
 ### `$ref`
 
 `{"$ref": "field"}` refers to the value from that field. This will allow to have dependencies on fields, e.g. if the gender is female, pick female names, see "Users" example above.
-
 
