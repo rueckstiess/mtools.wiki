@@ -35,7 +35,7 @@ You can now run the mtools scripts `mloginfo.exe`, `mlogfilter.exe`, `mplotqueri
 Example Powershell command:
 
 ```
-> python mlogfilter.exe .\mongod.log --slow | python mplotqueries.exe
+> mlogfilter.exe .\mongod.log --slow | mplotqueries.exe
 ```
 
 This finds all slow queries in the log file and shows them as a graph.
