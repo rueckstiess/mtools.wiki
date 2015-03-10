@@ -25,20 +25,17 @@ This installation guide provides step-by-step instructions to install mtools on 
 4. Install `pyparsing` via pip
     - In the Powershell, run `pip.exe install pyparsing`
 
-5. Install `pymongo` via pip
-    - In the Powershell, run `pip.exe install pymongo`
-
-6. Install `mtools` via pip 
+5. Install `mtools` via pip 
     - In the Powershell, run `pip.exe install mtools`
 
 ## Usage
 
-You can now run the mtools scripts `mloginfo`, `mlogfilter`, `mplotqueries`, and `mlogvis` from the Powershell. Note that `mlaunch` is currently not support for Windows platforms.
+You can now run the mtools scripts `mloginfo.exe`, `mlogfilter.exe`, `mplotqueries.exe`, and `mlogvis.exe` from the Powershell. Note that `mlaunch` is currently not support for Windows platforms.
 
 Example Powershell command (expects `python.exe` to be in the `Path` environment variable)
 
 ```
-> python C:\Python27\Scripts\mlogfilter .\mongod.log --slow | python C:\Python27\Scripts\mplotqueries
+> python mlogfilter.exe .\mongod.log --slow | python mplotqueries.exe
 ```
 
 This finds all slow queries in the log file and shows them as a graph.
