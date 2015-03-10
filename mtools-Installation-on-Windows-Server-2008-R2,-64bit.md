@@ -32,7 +32,7 @@ This installation guide provides step-by-step instructions to install mtools on 
 
 You can now run the mtools scripts `mloginfo.exe`, `mlogfilter.exe`, `mplotqueries.exe`, and `mlogvis.exe` from the Powershell. Note that `mlaunch` is currently not support for Windows platforms.
 
-Example Powershell command (expects `python.exe` to be in the `Path` environment variable)
+Example Powershell command:
 
 ```
 > python mlogfilter.exe .\mongod.log --slow | python mplotqueries.exe
