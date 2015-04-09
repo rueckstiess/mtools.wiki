@@ -5,7 +5,7 @@
     mplotqueries [-h] [--version] logfile [logfile ...]
                  [--group GROUP]
                  [--logscale]
-                 [--type {nscanned/n,rsstate,connchurn,histogram,range,scatter,event} ]
+                 [--type {nscanned/n,rsstate,connchurn,durline,histogram,range,scatter,event} ]
                  [--overlay [ {add,list,reset} ]]
                  [additional plot type parameters]
 
@@ -348,5 +348,4 @@ To see if overlays are currently existing, you can use this command. A list of e
 `--overlay reset` <br>
 
 To remove all overlays, you can use this command. It will delete all existing overlays, and the next (or current, if a log file is specified as well) call to **mplotqueries** will not show additional overlays anymore.
-
 
