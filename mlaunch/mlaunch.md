@@ -179,7 +179,7 @@ Note: the default password is chosen deliberately to be easy to remember or gues
 <br>
 ###### Authentication Database
 `--auth-db` <br>
-This parameter changes the default database `admin` to another database for the user to be created in..
+This parameter changes the default database, from `admin`, in which the user will be created.
 
 Note: If you change the database, it may not be possible for `mlaunch` to execute certain commands due to missing privileges. This may lead to
 unexpected behavior for some `mlaunch` operations, like for example `mlaunch stop`, which uses the internal `shutdown` command. If this is the case, 
