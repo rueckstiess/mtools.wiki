@@ -26,36 +26,34 @@ Download the installer for [XQuartz](http://xquartz.macosforge.org/landing/) to 
 #### 3. Link Libraries
 Run the following commands on your terminal shell:
 
-        sudo mkdir -p /usr/local/include
-        sudo ln -s /usr/X11/include/freetype2/freetype /usr/local/include/freetype
-        sudo ln -s /usr/X11/include/ft2build.h /usr/local/include/ft2build.h
-        sudo ln -s /usr/X11/include/png.h /usr/local/include/png.h
-        sudo ln -s /usr/X11/include/pngconf.h /usr/local/include/pngconf.h
-        sudo ln -s /usr/X11/include/pnglibconf.h /usr/local/include/pnglibconf.h
+    sudo mkdir -p /usr/local/include
+    sudo ln -s /usr/X11/include/freetype2/freetype /usr/local/include/freetype
+    sudo ln -s /usr/X11/include/ft2build.h /usr/local/include/ft2build.h
+    sudo ln -s /usr/X11/include/png.h /usr/local/include/png.h
+    sudo ln -s /usr/X11/include/pngconf.h /usr/local/include/pngconf.h
+    sudo ln -s /usr/X11/include/pnglibconf.h /usr/local/include/pnglibconf.h
         
-        sudo mkdir -p /usr/local/lib
-        sudo ln -s /usr/X11/lib/libfreetype.dylib /usr/local/lib/libfreetype.dylib
-        sudo ln -s /usr/X11/lib/libpng.dylib /usr/local/lib/libpng.dylib
+    sudo mkdir -p /usr/local/lib
+    sudo ln -s /usr/X11/lib/libfreetype.dylib /usr/local/lib/libfreetype.dylib
+    sudo ln -s /usr/X11/lib/libpng.dylib /usr/local/lib/libpng.dylib
 
 This will link the necessary files to where matplotlib expects them to be.
 
 #### 4. Install pip (with easy_install)
 This step is only required if pip is not installed yet.
     
-        sudo easy_install pip
+    sudo easy_install pip
 
 #### 5. Install / Upgrade matplotlib (with pip)  
              
-        sudo pip install matplotlib
+    sudo pip install matplotlib
 
 or if you already have an older version installed, run:
 
-        sudo pip install matplotlib --upgrade
-
+    sudo pip install matplotlib --upgrade
 
 To confirm that everything worked, run 
 
-        python -c 'import matplotlib; print matplotlib.__version__'
+    python -c 'import matplotlib; print matplotlib.__version__'
 
 and confirm that you have at least version 1.3.1 or higher.
-
