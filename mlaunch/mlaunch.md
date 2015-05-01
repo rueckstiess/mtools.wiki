@@ -1,4 +1,4 @@
-This tool lets you quickly spin up and monitor MongoDB environments on your local machine. It supports various configurations of stand-alone servers, replica sets and sharded clusters. Individual nodes or groups of nodes can easily be stopped and started again. In addition to all the listed parameters of **mlaunch** below, you can pass in any arbitrary options that a `mongos` or `mongod` binary would understand, and **mlaunch** will pass them on to the correct binary. 
+This tool lets you quickly spin up and monitor MongoDB environments on your local machine. It supports various configurations of stand-alone servers, replica sets and sharded clusters. Individual nodes or groups of nodes can easily be stopped and started again. In addition to all the listed parameters of **mlaunch** below, you can pass in any arbitrary options that a `mongos` or `mongod` binary would understand, and **mlaunch** will pass them on to the correct binary. This includes the `-f` or `--config` option to pass on a config file with further options. 
 
 
 ## General Parameters
