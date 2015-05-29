@@ -202,15 +202,20 @@ Some comments:
 
 ### `$float`
 
+### `$concat`
+
+### `$age`
+
+### `$normal`
+
+### `$zipf`
+
 
 ## TODO 
 
 ### `$email`
 
-### `$concat`
-
 ### `$uuid`
-
 
 ### `$ref`
 
