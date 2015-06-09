@@ -40,7 +40,7 @@ Creates an ObjectId(). Alias is `$oid`.
 None
 
 
-### `$number`
+### <a name="number-operator"></a>`$number`
 
 Creates a random number.
 
@@ -66,7 +66,7 @@ Short form for `{ "$number" : {"min" : MIN, "max" : MAX } }`.
 
 
 
-### `$datetime`
+### <a name="datetime-operator"></a>`$datetime`
 
 Creates a random date and time. Alias is `$date`.
 
@@ -86,7 +86,7 @@ Creates a random date and time. Alias is `$date`.
 
 Generate a random date and time between the `min` and `max` values (both ends inclusive).
 
-`min` and `max` values can be epoch numbers (see example above). They can also be strings that can be parsed as date (and optionally time), e.g. "2013-05-12 13:30". 
+`min` and `max` values can be epoch numbers (see example above). They can also be strings that can be parsed as a date (and optionally time), e.g. "2013-05-12 13:30". 
 
 
 #### Array Syntax
@@ -95,7 +95,7 @@ Generate a random date and time between the `min` and `max` values (both ends in
 Short form for `{ "$datetime" : {"min" : MIN, "max" : MAX } }`.
 
 
-### `$missing`
+### <a name="missing-operator"></a>`$missing`
 
 Will not insert the key/value pair. A percentage of missing values can be specified.
 
@@ -114,7 +114,7 @@ Will not insert the key/value pair. A percentage of missing values can be specif
 Will cause the key/value pair to be missing 30% of the time, and otherwise set the VALUE for the given key.
 
 
-### `$choose`
+### <a name="choose-operator"></a>`$choose`
 
 Chooses one of the specified values. 
 
@@ -145,7 +145,7 @@ Will pick the values proportionally to the given weights. The `weights` array mu
 Short form for `{ "$choose" : { "from" : [ VAL1, VAL2, ... ] } }`.
 
 
-### `$array`
+### <a name="array-operator"></a>`$array`
 
 Builds an array of elements of given length. Can be combined with $number to create random-length arrays.
 
@@ -195,6 +195,8 @@ Some comments:
 
 
 ## Already Implemented but Need Documentation 
+
+### `$string`
 
 ### `$geo`
 
