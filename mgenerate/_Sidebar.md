@@ -17,8 +17,7 @@
 **Operators** <br>
 [`$objectid`](./mgenerate#objectid-operator) random ObjectId <br>
 [`$number`](./mgenerate#number-operator) random integer <br>
-[`$string`](./mgenerate#string-operator) random short string <br>
 [`$datetime`](./mgenerate#datetime-operator) random date/time <br>
-[`$array`](./mgenerate#array-operator) array of elements <br>
-[`$choose`](./mgenerate#choose-operator) picks one from selection <br>
 [`$missing`](./mgenerate#missing-operator) field is missing <br>
+[`$choose`](./mgenerate#choose-operator) picks one from selection <br>
+[`$array`](./mgenerate#array-operator) array of elements <br>
