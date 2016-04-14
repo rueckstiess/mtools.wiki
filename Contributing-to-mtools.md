@@ -1,5 +1,3 @@
-# Contributing to mtools
-
 Contributions to mtools are very welcome. Please check if the particular bug / issue has already been
 reported on the [mtools issues](https://github.com/rueckstiess/mtools/issues?state=open) page and create
 a new issue if it doesn't exist yet.
