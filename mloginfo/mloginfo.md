@@ -84,6 +84,14 @@ This overview is very useful to know which indexes to create to get the best per
 >     serverside.auth_sessions     {"session_endtime": 1, "session_userid": 1}        1         244         244          244         244
 >     serverside.game_level        {"_id": 1}                                         1         104         104          104         104
 
+`--sort` <br>
+
+This option can be used to sort the results of the `--queries` table, for example:
+
+>     mloginfo mongod.log --queries --sort count
+>     mloginfo mongod.log --queries --sort sum
+
+This option has no effect unless `--queries` is also specified.
 
 ##### Restarts Section
 
