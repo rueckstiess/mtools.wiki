@@ -50,7 +50,7 @@ This command initializes and starts MongoDB stand-alone instances, replica sets,
 
     mlaunch init [-h] [--dir DIR] (--single | --replicaset) 
                       [--nodes NUM] [--arbiter] [--name NAME] 
-                      [--sharded N [N ...]] [--config NUM] [--mongos NUM]
+                      [--sharded N [N ...]] [--config NUM] [--csrs] [--mongos NUM]
                       [--auth] [--username USERNAME] [--password PASSWORD] 
                       [--auth-db DB] [--auth-roles [ROLE [ROLE ...]]]
                       [--port PORT] [--binarypath PATH] 
@@ -150,6 +150,14 @@ If this parameter is provided, sharding is enabled and **mlaunch** will create t
 ###### Config Servers
 `--config N` <br>
 This parameter determines, how many config servers are launched in a sharded environment. The default number is 1. The only valid options for `N` are 1 or 3.
+
+###### Config Server Replica Sets
+`--csrs` 
+This parameter has mlaunch configure a [Replica Set Config Server (CSRS)](https://docs.mongodb.com/manual/core/sharded-cluster-config-servers/#replica-set-config-servers) rather than default the Sync Cluster Connection Config (SCCC). 
+
+The option of using a CSRS config server subcluster was added in 3.2. With 3.4, CSRS is the only support option. 
+
+If you are using MongoDB 3.4 and greater, mlaunch will create a CSRS subcluster by default. 
 
 ###### Mongos
 `--mongos N` <br>
