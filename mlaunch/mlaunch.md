@@ -48,14 +48,13 @@ This command initializes and starts MongoDB stand-alone instances, replica sets,
 
 #### Usage
 
-    mlaunch init [-h] [--dir DIR] (--single | --replicaset) 
-                      [--nodes NUM] [--arbiter] [--name NAME] 
-                      [--sharded N [N ...]] [--config NUM] [--csrs] [--mongos NUM]
-                      [--auth] [--username USERNAME] [--password PASSWORD] 
-                      [--auth-db DB] [--auth-roles [ROLE [ROLE ...]]]
-                      [--port PORT] [--binarypath PATH] 
-                      [--verbose] 
-
+    mlaunch init [-h] (--single | --replicaset) [--nodes NUM] [--arbiter]
+                    [--name NAME] [--priority] [--sharded N [N ...]]
+                    [--config NUM] [--csrs] [--mongos NUM] [--verbose]
+                    [--port PORT] [--binarypath PATH] [--dir DIR]
+                    [--hostname HOSTNAME] [--auth] [--username USERNAME]
+                    [--password PASSWORD] [--auth-db DB]
+                    [--auth-roles [ROLE [ROLE ...]]]
 
 For convenience and backwards compatibility, the `init` command is the default command and can be omitted.
 
@@ -153,11 +152,11 @@ This parameter determines, how many config servers are launched in a sharded env
 
 ###### Config Server Replica Sets
 `--csrs` 
-This parameter has mlaunch configure a [Replica Set Config Server (CSRS)](https://docs.mongodb.com/manual/core/sharded-cluster-config-servers/#replica-set-config-servers) rather than default the Sync Cluster Connection Config (SCCC). 
+This parameter has `mlaunch` use [Config Servers as a Replica Set (CSRS)](https://docs.mongodb.com/manual/core/sharded-cluster-config-servers/#replica-set-config-servers) rather than the older Sync Cluster Connection Config (SCCC).
 
-The option of using a CSRS config server subcluster was added in 3.2. With 3.4, CSRS is the only support option. 
+The CSRS deployment option is supported by MongoDB 3.2+, and as of MongoDB 3.4 is the default (and only) supported option.
 
-If you are using MongoDB 3.4 and greater, mlaunch will create a CSRS subcluster by default. 
+If you are using MongoDB 3.4 and greater, `mlaunch` will use CSRS by default. 
 
 ###### Mongos
 `--mongos N` <br>
