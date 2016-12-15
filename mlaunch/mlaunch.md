@@ -73,6 +73,7 @@ This parameter will create a single stand-alone node. If `--sharded` is also spe
 > This command would start a single mongod instance on port 27017.
 
 <br>
+
 ###### Replica Set 
 `--replicaset` <br>
 This parameter will create a replica set rather than a single node. Other [replica set parameters](./mlaunch#replica-set-parameters) apply and can modify the properties of the replica set to launch. If `--sharded` is also specified, this parameter will create one such replica sets for each shard. 
@@ -100,6 +101,7 @@ Specifies the number of data-bearing nodes (arbiters not included) for this repl
 > This command starts 5 mongod instances and configures them to one replica set. 
 
 <br>
+
 ###### Arbiter
 `--arbiter`
 If this parameter is present, an additional arbiter is added to the replica set. Currently, **mlaunch** only supports adding one arbiter. Additional arbiters can be started and added to the replica set manually.
@@ -111,6 +113,7 @@ If this parameter is present, an additional arbiter is added to the replica set.
 > This command starts 2 data-bearing mongod instances and adds one arbiter to the replica set, for a total of 3 voting nodes.
 
 <br>
+
 ###### Replica Set Name
 `--name NAME` <br>
 This option lets you modify the name of the replica set. This will change both the name and the sub-directory of the `dbpath`. This option is only allowed for a single replica sets and will not work in sharded setups, where replica set names are equivalent to the shard names. The default name is `replset`.
@@ -122,6 +125,7 @@ This option lets you modify the name of the replica set. This will change both t
 > This command will create a replica set with the name `my_rs_1` and will also store the dbpath and log files under `./data/my_rs_1`. 
 
 <br>
+
 #### Sharding Parameters 
 
 The following parameters influence the setup of a sharded environment. Each shard will be a copy of the previously specified setup, be it a single instance or a replica set.
@@ -138,6 +142,7 @@ If this parameter is provided, sharding is enabled and **mlaunch** will create t
 > `shard0003`. It will also create 1 config server and 1 mongos per default.
 
 <br>
+
 > ###### Example
 >     
 >     mlaunch --replicaset --sharded tic tac toe
@@ -146,6 +151,7 @@ If this parameter is provided, sharding is enabled and **mlaunch** will create t
 > 1 config server and 1 mongos per default.
 
 <br>
+
 ###### Config Servers
 `--config N` <br>
 This parameter determines, how many config servers are launched in a sharded environment. The default number is 1. The only valid options for `N` are 1 or 3.
@@ -157,6 +163,14 @@ This parameter has `mlaunch` use [Config Servers as a Replica Set (CSRS)](https:
 The CSRS deployment option is supported by MongoDB 3.2+, and as of MongoDB 3.4 is the default (and only) supported option.
 
 If you are using MongoDB 3.4 and greater, `mlaunch` will use CSRS by default. 
+
+*Changed in version 1.2.3* 
+
+CSRS config servers will no longer include incompatible settings, such as:
+
+- `--storageEngine` -- CSRS config servers will always use WiredTiger.
+- `--arbiter` -- CSRS config servers cannot have any arbiter.
+
 
 ###### Mongos
 `--mongos N` <br>
@@ -172,11 +186,13 @@ This parameter enables authentication on your setup. It will transparently work 
 A username and password will also be set up, either on the mongos for sharded environments, or on the primary node for replica sets or on a single node.
 
 <br>
+
 ###### Username
 `--username` <br>
 This parameter changes the default username `user` to the specified user.
 
 <br>
+
 ###### Password
 `--password` <br>
 This parameter changes the default password `password` to the specified password. <br>
@@ -184,6 +200,7 @@ This parameter changes the default password `password` to the specified password
 Note: the default password is chosen deliberately to be easy to remember or guess. `mlaunch` is meant for testing and issue reproduction, not for production use. Even a strong password will not guarantee security with mlaunch-generated environments, because the username and password are included in the `data/.mlaunch_startup` file in clear text. 
 
 <br>
+
 ###### Authentication Database
 `--auth-db` <br>
 This parameter changes the default database, from `admin`, in which the user will be created.
@@ -239,18 +256,20 @@ Will set the path where **mlaunch** looks for the binaries of `mongod` and `mong
 <br>
 
 
-### `stop` command
 
-The `stop` command stops some or all running nodes in the current environment, depending on the specified tags, by sending the `shutdown` command to the mongod or mongos instance.
-If no tags are specified, `mlaunch stop` will stop all nodes. If one or more tags are specified, `mlaunch stop` will only stop the nodes that have all of the given tags (set intersection).
 
-In authenticated environments, the `stop` command requires a user in the `admin` database with the `clusterAdmin` role. Otherwise the `stop` command
-will not succeed. In that case, you can use the `kill` command instead.
+### `kill` command
+
+The `kill` command stops some or all running nodes in the current environment, depending on the specified tags, by sending the processes the `SIGTERM` (15) signal. 
+If no tags are specified, `mlaunch kill` will kill all nodes. If one or more tags are specified, `mlaunch kill` will only kill the nodes that have all of the given tags (set intersection).
+This works even if there is no `admin` user with the `clusterAdmin` role.
+
+Instead of the `SIGTERM` signal, other signals can be specified with the `--signal` parameter. (not available on Windows) 
 
 
 #### Usage
 
-    mlaunch stop [TAG [TAG ...]] [--dir DIR] [--verbose]
+    mlaunch kill [TAG [TAG ...]] [--signal S] [--dir DIR] [--verbose]
 
 
 #### Tag Parameters
@@ -271,45 +290,45 @@ The following tags are used with mlaunch, although not all tags are present in e
 * `<port number>`: each node carries its port number as a tag.
 
 
-If a single tag is specified for the `stop` command, the nodes matching this tag will be stopped. If multiple tags are specified, only the nodes matching **all tags** are stopped. Each tag will narrow down the set of matches further.
+If a single tag is specified for the `kill` command, the nodes matching this tag will be killed. If multiple tags are specified, only the nodes matching **all tags** are killed. Each tag will narrow down the set of matches further.
 
 > ###### Example
 >     
->     mlaunch stop
+>     mlaunch kill
 > 
-> This command stops all running nodes in the current environment.
+> This command kills all running nodes in the current environment.
 
 <br>
 
 > ###### Example
 >     
->     mlaunch stop mongos
+>     mlaunch kill mongos
 > 
-> This command stops all running mongos processes in the current environment.
+> This command kills all running mongos processes in the current environment.
 
 <br>
 
 > ###### Example
 >     
->     mlaunch stop shard-a secondary
+>     mlaunch kill shard-a secondary
 > 
-> This command stops all running secondary nodes of the shard called 'shard-a' in the current environment.
+> This command kills all running secondary nodes of the shard called 'shard-a' in the current environment.
 
 <br>
 
 > ###### Example
 >     
->     mlaunch stop config primary
+>     mlaunch kill config primary
 > 
-> This command would not stop any nodes, because there is no node with both tags `config` and `primary`.
+> This command would not kill any nodes, because there is no node with both tags `config` and `primary`.
 
 <br>
 
 > ###### Example
 >     
->     mlaunch stop 27017
+>     mlaunch kill 27017
 > 
-> This command would stop the node running on port 27017.
+> This command would kill the node running on port 27017.
 
 
 
@@ -318,45 +337,25 @@ In addition, some tags can be combined with a succeeding number. These tags are:
 
 > ###### Example
 >     
->     mlaunch stop shard 1
+>     mlaunch kill shard 1
 > 
-> This command stops all members of shard 1 in the current _sharded_ environment.
+> This command kills all members of shard 1 in the current _sharded_ environment.
 
 <br>
 
 > ###### Example
 >     
->     mlaunch stop shard 2 primary
+>     mlaunch kill shard 2 primary
 > 
-> This command stops the primary of the second shard in the current _sharded_ environment.
+> This command kills the primary of the second shard in the current _sharded_ environment.
 
 <br>
 
 > ###### Example
 >     
->     mlaunch stop secondary 1
+>     mlaunch kill secondary 1
 > 
-> This command stops the first secondary node of all shards if the environment is _sharded_. If the environment is a _replicaset_, it only applies to the first secondary.
-
-
-
-### `kill` command
-
-The `kill` command stops some or all running nodes in the current environment, depending on the specified tags, by sending the processes the `SIGTERM` (15) signal. 
-If no tags are specified, `mlaunch kill` will kill all nodes. If one or more tags are specified, `mlaunch kill` will only stop the nodes that have all of the given tags (set intersection).
-This works even if there is no `admin` user with the `clusterAdmin` role.
-
-Instead of the `SIGTERM` signal, other signals can be specified with the `--signal` parameter. (not available on Windows) 
-
-
-#### Usage
-
-    mlaunch kill [TAG [TAG ...]] [--signal S] [--dir DIR] [--verbose]
-
-
-#### Tag Parameters
-
-The tags for the `kill` command are the same as for the [`stop` command]((./mlaunch#stop-command).
+> This command kills the first secondary node of all shards if the environment is _sharded_. If the environment is a _replicaset_, it only applies to the first secondary.
 
 
 > ###### Example
@@ -372,6 +371,33 @@ The tags for the `kill` command are the same as for the [`stop` command]((./mlau
 >     mlaunch kill --signal SIGUSR1
 > 
 > This command sends signal `SIGUSR1` (30) to all running processes in the current environment, which in MongoDB causes a log rotation.
+
+
+
+### `stop` command
+
+The `stop` command stops some or all running nodes in the current environment, depending on the specified tags, by sending the `shutdown` command to the mongod or mongos instance.
+If no tags are specified, `mlaunch stop` will stop all nodes. If one or more tags are specified, `mlaunch stop` will only stop the nodes that have all of the given tags (set intersection).
+
+In authenticated environments, the `stop` command requires a user in the `admin` database with the `clusterAdmin` role. Otherwise the `stop` command
+will not succeed. In that case, you can use the `kill` command instead.
+
+*Changed in version 1.2.3*
+
+As of version 1.2.3, the `stop` command is an alias for the `kill` command.
+
+For examples, see the [`mlaunch kill`](./mlaunch#kill-command) section.
+
+
+#### Usage
+
+    mlaunch stop [TAG [TAG ...]] [--dir DIR] [--verbose]
+
+
+#### Tag Parameters
+
+The tags for the `stop` command are the same as for the [`kill` command]((./mlaunch#kill-command).
+
 
 
 
@@ -403,6 +429,7 @@ The following tags are used with mlaunch, although not all tags are present in e
 Different to the `stop` command, there tags for `primary` and `secondary` are not available for the `start` command. This is because the replica set state of a running node is undetermined.
 
 For examples, see the [`mlaunch stop`](./mlaunch#stop-command) section.
+
 
 ### `restart` command
 
