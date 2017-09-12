@@ -1,6 +1,8 @@
 [mplotqueries](./mplotqueries) depends on the Python plotting library [matplotlib](http://matplotlib.org).
 
-On Mac OS X, it can be a little tricky to install matplotlib. This guide shows how matplotlib can be installed for Lion and Mountain Lion, following [these instructions](http://practicalcomputing.org/node/69). Mavericks (10.9.x) ships with an older version of matplotlib (version 1.1.1), and some features will not work with that version. It is recommended to upgrade to the latest version following the same steps.
+**Note: MacOS Sierra (10.12.x) includes Python 2.7 and `matplotlib` 1.3.1 in the default install, so the steps below are not required**
+
+On older versions of Mac OS X, it can be a little tricky to install matplotlib. This guide shows how matplotlib can be installed for Lion and Mountain Lion, following [these instructions](http://practicalcomputing.org/node/69). Mavericks (10.9.x) ships with an older version of matplotlib (version 1.1.1), and some features will not work with that version. It is recommended to upgrade to the latest version following the same steps.
 
 #### 1. Install Apple's Command Line Tools
 
