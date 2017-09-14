@@ -37,10 +37,10 @@ Make sure that your system is up to date with the latest packages.
 
 ### 3. Install MongoDB 
 
-1. Follow the steps provided in the MongoDB Manual to [Install MongoDB on Ubuntu](http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/).
+1. Follow the steps provided in the MongoDB Manual to [Install MongoDB on Ubuntu](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/).
 2. Confirm that the installation succeeded by typing `mongo --version`. You should see output similar to this:
 ```
-MongoDB shell version: 2.6.1
+MongoDB shell version v3.4.9
 ```
 
 ### 4. Install pymongo
@@ -65,7 +65,7 @@ Note: This will take several minutes installing all the required dependencies an
 ### 6. Install mtools
 
 1. Run `sudo pip install mtools`
-2. Verify that you have all the dependencies installed by running `mplotqueries --version`. It should print out `mtools version 1.1.5` (or above), and no warning about not finding matplotlib.
+2. Verify that you have all the dependencies installed by running `mplotqueries --version`. It should print out `mtools version 1.2.3` (or above), and no warning about not finding matplotlib.
 
 
 
