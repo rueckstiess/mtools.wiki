@@ -17,10 +17,18 @@ This page provides the required steps to switch your mtools installation into "d
         cd mtools
         git checkout develop
 
-4. Install scripts in "development" mode 
+4. Install scripts in "development" mode using either of:
 
-        sudo python setup.py develop
+ * `pip` (recommended as a convenience for installing additional dependencies)
+```
+    sudo pip install -e'/path/to/cloned/repo[all]'
+```
 
+ * `setup.py`
+
+```
+    sudo python setup.py develop
+```
 5. Test if it worked by checking if the scripts can be found from any folder via tab-completion 
         
         mlogf<tab>
@@ -43,6 +51,5 @@ to switch to the stable master branch, and change back to the unstable branch wi
 You can always confirm your current version with the `--version` parameter on any of the tools.
 
     mloginfo --version
-
 
 Note: Instead of `develop` you can also check out any other branches, like release candidates. 
