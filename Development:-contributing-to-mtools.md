@@ -12,7 +12,7 @@ you can modify the files directly in your local directory and test the changes r
 
 Clone the repository
 	
-	cd /your/code/path
+    cd /your/code/path
     git clone https://github.com/rueckstiess/mtools
 
 Then change into the directory and install in "development" mode
@@ -81,20 +81,31 @@ you can pull the change from upstream develop and then delete your local and git
 ### Version Numbers
 
 The versioning standard in mtools is pretty straight-forward. It follows a major.minor.micro version system. We decided to start
-mtools at version 1.0.0  (it was already pretty stable and useable at that stage). Bugfixes and minor feature additions are released
-as part of micro releases in roughly a two-week cycle:  1.0.0 --> 1.0.1 --> 1.0.2 --> ...
+mtools at version 1.0.0  (it was already pretty stable and useable at that stage).
 
-Minor releases will include more significant changes, including interface changes.  
+Bugfixes and minor feature additions are released periodically as part of micro releases. Minor releases will include more significant changes, including interface changes. We're not sure yet what a major release constitutes :-)
 
-I'm not sure yet what a major release constitutes :-)
-
-The development version has the suffix `dev` attached. For example `1.0.1dev` is the development version leading up to `1.0.1` release.
+The development version has the suffix `dev` attached. For example `1.0.1dev` is the development version leading up to a `1.0.1` release.
 
 Minor and major releases might have release candidates leading up to the final release. Those are marked with the suffix `rcX` where `X` 
 is a number starting at 0. For example, version `1.2rc2` is the 3rd release candidate for upcoming release version `1.2`.
 
-Github milestones and git tags are named with a prefix `v`, for example `v1.0.1`.
+GitHub milestones and git tags are named with a prefix `v`, for example `v1.0.1`.
 
+
+### Releasing a new version
+
+1. Create a release branch, named `release-x.y.z` where `x.y.z` is the version to be released.
+2. Increase the version in `./mtools/version.py` from `x.y.z-dev` to `x.y.z`.
+3. Run tests via `nosetests` and make sure they pass
+4. Update README.md and CHANGES.md accordingly
+5. Any other cleanup tasks
+6. (optional) leave the release branch for a few days to give others a chance to test it before releasing
+7. Run `python setup.py sdist upload` to publish the new version to pip (if you have permissions, otherwise ask someone who does, e.g. @rueckstiess or @stennie).
+8. Merge the release branch into `master`
+9. Merge the release branch into `develop`
+10. Delete the `release-x.y.z` branch
+11. Bump the version on the develop branch (in `./mtools/version.py`) to `x.y.(z+1)-dev`.
 
 ### Testing
 
