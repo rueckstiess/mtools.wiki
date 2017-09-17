@@ -209,7 +209,6 @@ Note: If you change the database, it may not be possible for `mlaunch` to execut
 unexpected behavior for some `mlaunch` operations, like for example `mlaunch stop`, which uses the internal `shutdown` command. If this is the case, 
 use `mlaunch kill` instead.
 
-<br>
 ###### Privilege Roles
 `--auth-roles` <br>
 This parameter changes the initial default roles that the user will receive. The default roles are `dbAdminAnyDatabase`,
