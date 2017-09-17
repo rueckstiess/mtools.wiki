@@ -112,7 +112,6 @@ The restarts section will go through the log file and find all server restarts. 
 >        Jul 18 13:46:39 version 2.4.6
 >        Jul 19 18:30:04 version 2.4.6
 
-<br>
 ##### Distinct Section
 
 `--distinct` <br>
@@ -145,7 +144,6 @@ This operation can take some time if the log file is big.
 
 If some lines can't be matched with the "log2code" matcher, the number of unmatched lines is printed at the end. To show all the lines that couldn't be matched, run mloginfo with the additional `--verbose` command.
 
-<br>
 ##### Connections Section
 
 `--connections` <br>
@@ -171,7 +169,6 @@ The connections section returns general information about opened and closed conn
 >     192.168.0.24      opened: 38225      closed: 37841
 
 
-<br>
 ##### Replica Set State Changes Section
 
 `--rsstate` <br>
