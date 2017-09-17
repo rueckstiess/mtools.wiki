@@ -106,7 +106,7 @@ The next set of parameters filter for certain log lines, and lines are only retu
 `--namespace NS` <br>
 filter by namespace `NS`, where `NS` has to be of the form `<database>.<collection>`. Only lines matching this namespace are being returned. Note that the `$` sign can be matched by escaping it with `\$`. Currently, only one namespace can be specified.
 
-> ######Example
+###### Example
 > 
 >     mlogfilter mongod.log --namespace admin.\$cmd --slow 1000
 > 
@@ -132,7 +132,7 @@ filter by thread name (marked in square brackets after the timestamp in each lin
 `--pattern P` <br>
 filter by pattern `P`, where `P` has to be a JSON string inside single quotes. A pattern is a transformation of a query into a canonicalized form, where values are replaced by `1` and fields are reordered alphabetically. Only query, update and remove operations matching this query pattern (also called "query shape") are being returned. 
 
-> ######Example
+###### Example
 > 
 >     mlogfilter mongod.log --pattern '{"_id": 1, "host": 1, "ns": 1}'
 > 
