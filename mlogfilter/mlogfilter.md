@@ -55,7 +55,7 @@ If this flag is used, the output will be in JSON format instead of the regular l
 
 The values that are extracted and stored as separate fields in the resulting JSON document are (some may not > apply for all lines): `line_str` (the full line as string), `split_tokens` (the line as string tokens split on whitespace, stored as array of strings), `datetime` (the datetime for this line), `operation`, `thread`, `namespace`, `nscanned`, `ntoreturn`, `nreturned`, `ninserted`, `nupdated`, `duration` (the duration in milliseconds), `r`, `w` (read or write lock times in microseconds), `numYields` (the number of yields for this operation)
 
-> ###### Example
+###### Example
 >     
 >     mlogfilter mongod.log --slow --json | mongoimport -d test -c mycoll
 > 
@@ -63,7 +63,6 @@ The values that are extracted and stored as separate fields in the resulting JSO
 > then be read my `mongoimport`. The data is stored in the database `test`, collection `mycoll`. Each log line
 > will be stored as a separate document. 
 
-<br>
 ###### Timestamp Format
 `--timestamp-format FORMAT` <br>
 Changes the timestamp format to the specified format. Possible formats are:
@@ -73,7 +72,6 @@ Changes the timestamp format to the specified format. Possible formats are:
 * `iso8601-utc` (the format looks like `2013-07-26T11:38:37.712Z`)
 * `iso8601-local` (the format looks like `2013-07-26T11:38:37.712+0000`)
 
-<br>
 #### Merge Parameters
 
 The following parameters are useful if several log files are provided. **mlogfilter** will merge the files based on the timestamp of each line, before applying any other filters.
@@ -89,24 +87,21 @@ Markers help distinguish the source of merged log lines. Each merged line is pre
 
 Custom markers are also possible. Make sure the number of specified markers is the same as the number of provided log files.
 
-<br>
 ###### Timezone Adjustments
 `--timezone N [N ...]` <br>
 The timezone parameter adjusts the timestamp of the log lines in hours. If one timezone value is provided, it is applied globally to all log lines. You can also adjust individual log files by providing the same number of timezone parameters as log files. Each logfile is adjusted individually. For negative adjustments, the value has to be quoted, e.g. `"-2"`.
 
-> ###### Example
+###### Example
 >  
 >     mlogfilter logfile1.log logfile2.log --timezone 4 0
 > 
 > This example would move the time of `logfile1.log` four hours into the future, while keeping the time of 
 > `logfile2.log` constant. 
 
-<br>
 #### Filter Parameters
 
 The next set of parameters filter for certain log lines, and lines are only returned if they match all the filters (if `--exclude` is set, a line is returned if it would normally not be returned, i.e. if it does not match one or more of the filters).
 
-<br>
 ###### Namespace
 `--namespace NS` <br>
 filter by namespace `NS`, where `NS` has to be of the form `<database>.<collection>`. Only lines matching this namespace are being returned. Note that the `$` sign can be matched by escaping it with `\$`. Currently, only one namespace can be specified.
@@ -117,17 +112,15 @@ filter by namespace `NS`, where `NS` has to be of the form `<database>.<collecti
 > 
 > This will return all admin commands that have been slower than 1 second.
 
-<br>
 ###### Operation
 `--operation OP` <br>
 filter by operation `OP`, where `OR` can be any of `query`, `insert`, `update`, `delete`, `command`, `getmore`. Only the matching operations are returned. Currently, only one operation can be specified.
 
-<br>
 ###### Thread
 `--thread THREAD` <br>
 filter by thread name (marked in square brackets after the timestamp in each line). This is useful to trace a single connection to the database.
 
-> ###### Example 
+###### Example 
 >
 >     mlogfilter mongod.log --thread conn1234
 >
@@ -135,7 +128,6 @@ filter by thread name (marked in square brackets after the timestamp in each lin
 > the opening of a connection (containing `connection accepted`) itself is not on the same thread but on 
 > thread `[initandlisten]`.
 
-<br>
 ###### Pattern
 `--pattern P` <br>
 filter by pattern `P`, where `P` has to be a JSON string inside single quotes. A pattern is a transformation of a query into a canonicalized form, where values are replaced by `1` and fields are reordered alphabetically. Only query, update and remove operations matching this query pattern (also called "query shape") are being returned. 
@@ -148,28 +140,24 @@ filter by pattern `P`, where `P` has to be a JSON string inside single quotes. A
 
 Note: the field names must be surrounded by double quotes for valid JSON. 
 
-<br>
 ###### Duration 
 `--slow MS`, `--fast MS` <br>
 returns only operations that are slower/faster than `MS` milliseconds. Not all lines in a log file have a duration, those without do not match the filter and are not being returned. 
 
-<br>
 ###### Collection Scans
 `--scan` <br>
 This flag attempts to detect collection scans (not efficiently using an index) and returns only lines that match the detection heuristic. To match, a line has to have an `nscanned` value of 10000 or larger, and the ratio of `n` / `nscanned` must be larger than 100. These values have proven useful to detect collection scans.
 
-<br>
 ###### Keywords
 `--word WORD [WORD ...]` <br>
 Only lines that contain one or more of the provided words match this filter and are returned. 
 
-> ###### Example 
+###### Example 
 > 
 >     mlogfilter mongod.log --word assert warning error
 > 
 > The below line matches all lines that contain any of the words `assert`, `warning`, `error`:
 
-<br>
 ###### Time Slicing
 `--from FROM [FROM ...]`, `--to TO [TO ...]` <br>
 These parameters slice the log file by time, by providing either a lower bound (`--from`) or an upper bound (`--to`) or both. This feature is implemented using binary search, making time slicing very fast and efficient. It should always be used if appropriate for the task. The arguments that can be passed into these parameters are quite flexible, and are explained below.
@@ -211,7 +199,7 @@ There are some rules for ease of use, that allow not to specify `DATE` and/or `T
 **Weekdays** <br>
 if a weekday is provided without a date, the most recent day matching the weekday is assumed.
     
-> ###### Example
+###### Example
 > Assuming the log file begins on `Tue Aug 13 00:00:00` and ends on `Fri Sep 9 15:31:10`
 >
 >     mlogfilter mongod.log --from Wed 19:00
@@ -222,7 +210,7 @@ if a weekday is provided without a date, the most recent day matching the weekda
 **Months** <br>
 if only a month is specified, the day is assumed to be `1`.
     
-> ###### Example 
+###### Example 
 >
 > The following line matches everything from `Sep 1 00:00:00`:
 > 
@@ -232,7 +220,7 @@ if only a month is specified, the day is assumed to be `1`.
 **Now** <br>
 if the keyword `now` is specified for, it uses the current date and time.
 
-> ###### Example
+###### Example
 > The following line matches everything from 5 minutes ago:
 >
 >     mlogfilter mongod.log --from "now -5min"
@@ -241,7 +229,7 @@ if the keyword `now` is specified for, it uses the current date and time.
 **Today** <br>
 if the keyword `today` is specified for `DATE`, it uses the current date and the time `00:00:00`
 
-> ###### Example
+###### Example
 > The following line matches everything from *today* at `00:00:00` to *today* at `02:00:00`:
 > 
 >     mlogfilter mongod.log --from today --to +2hours
@@ -250,7 +238,7 @@ if the keyword `today` is specified for `DATE`, it uses the current date and the
 **Start** <br>
 if the keyword `start` is specified, it is replaced with the date and time of the beginning of the log file.
 
-> ###### Example
+###### Example
 > The following line matches all but the first day (24h) of the log file:
 > 
 >     mlogfilter mongod.log --from start +1day
@@ -259,7 +247,7 @@ if the keyword `start` is specified, it is replaced with the date and time of th
 **End** <br>
 if the keyword `end` is specified, it is replaced with the date and time of the end of the log file
  
-> ###### Example 
+###### Example 
 > The following line returns the last 20 minutes of a log file (note the quotation marks):
 > 
 >     mlogfilter mongod.log --from "end -20min"
@@ -268,7 +256,7 @@ if the keyword `end` is specified, it is replaced with the date and time of the 
 **Time** <br>
 `TIME` can be combined with any of the keywords above and has precedence of the keyword time
 
-> ###### Example
+###### Example
 > The following line matches everything from today at `9:30`:
 > 
 >     mlogfilter mongod.log --from today 9:30
@@ -281,7 +269,3 @@ if only an `OFFSET` is specified without `DATE` and/or `TIME`, then it depends i
 > The following line matches the hour before the last hour in the log file:
 > 
 >     mlogfilter mongod.log --from "end -2h" --to +1h
-
-
-
- 
