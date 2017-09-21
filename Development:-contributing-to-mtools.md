@@ -101,7 +101,7 @@ GitHub milestones and git tags are named with a prefix `v`, for example `v1.0.1`
 4. Update README.md and CHANGES.md accordingly
 5. Any other cleanup tasks
 6. (optional) leave the release branch for a few days to give others a chance to test it before releasing
-7. Run `python setup.py sdist upload` to publish the new version to pip (if you have permissions, otherwise ask someone who does, e.g. @rueckstiess or @stennie).
+7. Run `twine upload dist/*` to publish the new version to pip (if you have permissions, otherwise ask someone who does, e.g. @rueckstiess or @stennie).
 8. Merge the release branch into `master`
 9. Merge the release branch into `develop`
 10. Delete the `release-x.y.z` branch
