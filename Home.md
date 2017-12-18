@@ -20,6 +20,3 @@ creates a self-contained html file that shows an interactive visualization in a 
 
 [mlaunch](./mlaunch) <br>
 a script to quickly spin up local test environments, including replica sets and sharded systems (requires pymongo)
-
-[mgenerate](./mgenerate) <br>
-generates structured pseudo-random data based on a template for testing and reproduction
