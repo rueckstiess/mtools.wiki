@@ -1,3 +1,3 @@
 ## This page has moved to the mtools documentation
 
-Please see: [`mplotqueries` usage](http://blog.rueckstiess.com/mtools/mplotqueries.html)
+Please see: [`mplotqueries` usage](https://rueckstiess.github.io/mtools/mplotqueries.html)
