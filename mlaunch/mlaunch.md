@@ -1,3 +1,3 @@
 ## This page has moved to the mtools documentation
 
-Please see: [`mlaunch` usage](http://blog.rueckstiess.com/mtools/mlaunch.html)
+Please see: [`mlaunch` usage](https://rueckstiess.github.io/mtools/mlaunch.html)
